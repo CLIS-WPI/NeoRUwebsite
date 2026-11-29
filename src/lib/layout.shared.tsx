@@ -18,11 +18,5 @@ export function baseOptions(): BaseLayoutProps {
       url: url('docs'),
     },
     githubUrl: 'https://github.com/CLIS-WPI/NeoRU/',
-    links: [
-      { text: 'Home', url: url() },
-      { text: 'Benchmarks', url: `${url()}#benchmarks` },
-      { text: 'Roadmap', url: `${url()}#roadmap` },
-      { text: 'About', url: `${url()}#about` },
-    ],
   };
 }

@@ -77,9 +77,7 @@ test('Fumadocs documentation pages and static search index are built with site n
     assert.ok(existsSync(pageFile(route)), `Missing Fumadocs page: ${route}`);
     const html = read(pageFile(route));
     assert.match(html, /<h1\b/);
-    assert.ok(html.includes(`href="${base}"`), `${route}: missing Home link`);
-    assert.ok(html.includes(`href="${base}#benchmarks"`), `${route}: missing Benchmarks link`);
-    assert.ok(html.includes(`href="${base}#about"`), `${route}: missing About link`);
+    assert.ok(html.includes(`href="${base}docs/"`), `${route}: missing Docs home link`);
   }
   const searchIndexPath = join(dist, 'api', 'search.json');
   assert.ok(existsSync(searchIndexPath), 'Missing static Fumadocs search index at dist/api/search.json');
