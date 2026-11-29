@@ -25,7 +25,11 @@ export function Docs({
   return (
     <Provider {...props}>
       <DocsLayout {...baseOptions()} tree={data.tree}>
-        <DocsPage toc={toc}>
+        <DocsPage
+          toc={toc}
+          breadcrumb={{ enabled: true }}
+          tableOfContent={{ style: 'clerk' }}
+        >
           <DocsTitle>{title}</DocsTitle>
           {description && <DocsDescription>{description}</DocsDescription>}
           {children}
