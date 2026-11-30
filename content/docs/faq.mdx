@@ -21,7 +21,7 @@ A general-purpose server is the primary **target**. GPU and FPGA paths are optio
 
 ### Can it be tested without a radio?
 
-Yes. The deterministic virtual radio replaces RF hardware for bit-exact checks (including a Part A loopback). The null radio is a separate Level 3 path with a real DU and no RF — it is not a loopback. That is the intended everyday correctness path without a USRP.
+Yes. The deterministic virtual radio replaces RF hardware for bit-exact checks. A **planned** loopback test with a real DU (Level 3) will use the virtual radio; it is not yet claimed. The null radio is a separate Level 3 path with a real DU and no RF — it is not a loopback. Bit-exact stages without a USRP are the intended everyday correctness path.
 
 ## Performance
 

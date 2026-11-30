@@ -8,12 +8,12 @@ description: Terms used across the NeoRU user documentation.
   <Term name="C-plane">The fronthaul control plane. It tells the radio unit which resource blocks and symbols the next user-plane data covers.</Term>
   <Term name="Category A / Category B">O-RAN fronthaul categories. Category A sends one stream per antenna; Category B sends layers and weights for precoding in the O-RU.</Term>
   <Term name="CUS-plane">The control, user and synchronisation planes of the O-RAN fronthaul, taken together.</Term>
-  <Term name="Deterministic virtual radio">NeoRU's software stand-in for RF hardware. The same input always gives the same output, bit for bit. Its Part A path includes a loopback test.</Term>
+  <Term name="Deterministic virtual radio">NeoRU's software stand-in for RF hardware. The same input always gives the same output, bit for bit. A planned loopback test with a real DU (Level 3) will use this path; it is not yet claimed.</Term>
   <Term name="F1">The interface between the O-CU and the O-DU.</Term>
   <Term name="ISAC">Integrated sensing and communication: using the radio signal for sensing as well as data. An architecture extension; not a shipped NeoRU feature on this site.</Term>
   <Term name="M1">The milestone that established NeoRU's interface specifications before implementation.</Term>
   <Term name="M-plane">The fronthaul management plane, for configuration, status and faults.</Term>
-  <Term name="Null radio">An integration path with a real DU and no RF hardware (Level 3). It is not a loopback; loopback belongs to the virtual radio's Part A test.</Term>
+  <Term name="Null radio">An integration path with a real DU and no RF hardware (Level 3). It is not a loopback; a planned loopback test with a real DU (Level 3) uses the virtual radio instead.</Term>
   <Term name="O-CU, O-DU, O-RU">The central, distributed and radio units of an O-RAN base station. NeoRU is an O-RU.</Term>
   <Term name="Open Fronthaul">The Ethernet interface between the O-DU and the O-RU, defined by the O-RAN Alliance.</Term>
   <Term name="PRACH">The physical random-access channel, which a device uses to make first contact with the network.</Term>

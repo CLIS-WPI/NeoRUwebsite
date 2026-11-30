@@ -22,7 +22,7 @@ These completed components do not imply a complete, integrated radio system.
 
 ## What is still being integrated
 
-Phase 2 has built AF_XDP fronthaul, the slot table and Level-3 null-radio runs; the real-time virtual radio is in progress. Phase 3 (the signal chain) is in progress. Level 4 will move to the real radio bench for a comparison under the same conditions as the reference baseline.
+Phase 2 has built AF_XDP fronthaul and the slot table; the real-time virtual radio is in progress. First Level-3 null-radio runs are done; acceptance is in progress. Phase 3 (the signal chain) is in progress. Level 4 will move to the real radio bench for a comparison under the same conditions as the reference baseline.
 
 GPU and FPGA acceleration, integrated sensing and communication (ISAC), massive MIMO and a dedicated hardware board are later work.
 

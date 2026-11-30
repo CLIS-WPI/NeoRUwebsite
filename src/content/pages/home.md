@@ -18,7 +18,7 @@ The configuration hand-off is the project’s one lock-free component. GenMC che
 
 ### A radio without the hardware.
 
-The deterministic virtual radio is complete. It provides a foundation for bit-exact testing without radio hardware. Level-3 null-radio runs with a real DU exist; the real-time virtual radio and the signal chain are in progress.
+The deterministic virtual radio is complete. It provides a foundation for bit-exact testing without radio hardware. First Level-3 null-radio runs with a real DU are done; acceptance is in progress. The real-time virtual radio and the signal chain are in progress.
 
 ### Know the platform first.
 

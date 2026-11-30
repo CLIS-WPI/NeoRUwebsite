@@ -20,7 +20,7 @@ The first end-to-end carrier NeoRU aims to run is:
 | Subcarrier spacing | 30 kHz | Slot duration 0.5 ms |
 | Compression | BFP, iq_width 9 | O-RAN CUS U-plane |
 
-That configuration is a **target** for the integrated radio unit. Individual software stages may already be exercised against goldens; the virtual radio's Part A path includes a **loopback** test. That is not the same as a measured NeoRU radio-bench run.
+That configuration is a **target** for the integrated radio unit. Individual software stages may already be exercised against goldens. A **planned** loopback test with a real DU (Level 3) will use the virtual radio; it is not yet claimed. That is not the same as a measured NeoRU radio-bench run.
 
 Larger antenna counts (4×4, 8×8, 64×64) and wider carriers are **roadmap targets**. They are not claimed as shipped NeoRU behaviour on this site.
 
@@ -28,8 +28,8 @@ Larger antenna counts (4×4, 8×8, 64×64) and wider carriers are **roadmap targ
 
 NeoRU is built so most correctness work does **not** need RF hardware:
 
-- **Deterministic virtual radio** — a software stand-in for the radio. The same input yields the same output, bit for bit, so CI and developers can regress without a USRP. Its Part A path includes a loopback test.
-- **Null radio** — connect NeoRU to a DU over fronthaul with no RF and **no loopback**. This is the Level 3 software path (a real DU, a null radio).
+- **Deterministic virtual radio** — a software stand-in for the radio. The same input yields the same output, bit for bit, so CI and developers can regress without a USRP. A **planned** loopback test with a real DU (Level 3) will use this path; it is not yet claimed.
+- **Null radio** — connect NeoRU to a DU over fronthaul with no RF and **no loopback**. This is a separate Level 3 software path (a real DU, a null radio).
 
 When a release ships, the user-facing docs will name the profile files and commands to start a virtual-radio or null-radio session. Those commands are not published here yet.
 

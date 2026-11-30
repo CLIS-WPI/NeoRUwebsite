@@ -5,7 +5,7 @@
     { "group": "Phase 1", "summary": "The real-time core: timing, execution and the checked hand-off between the control process and the data plane. Complete." },
     { "group": "Phase 2", "summary": "AF_XDP fronthaul and the slot table are built. The real-time virtual radio is in progress." },
     { "group": "Phase 3", "summary": "The signal chain (low-PHY stages). In progress." },
-    { "group": "Level 3", "summary": "Validation against a real DU with a null radio (no RF). Null-radio runs are built; not a loopback." },
+    { "group": "Level 3", "summary": "Validation against a real DU with a null radio (no RF). First Level-3 runs done; acceptance in progress. A loopback with the virtual radio and a real DU is planned." },
     { "group": "Level 4", "summary": "Measurement on the real radio bench, under the same conditions as the reference baseline." },
     { "group": "Later", "summary": "Directions beyond the first measured radio-bench result. None of them is scheduled." }
   ],
@@ -133,8 +133,15 @@
       "id": "null-radio-l3",
       "title": "Level-3 null-radio runs",
       "group": "Level 3",
-      "status": "done",
-      "summary": "End-to-end path with a real DU and a null radio (no RF). Not a loopback."
+      "status": "in_progress",
+      "summary": "First Level-3 runs done; acceptance in progress. End-to-end path with a real DU and a null radio (no RF). Not a loopback."
+    },
+    {
+      "id": "vradio-du-loopback",
+      "title": "Virtual-radio loopback with a real DU",
+      "group": "Level 3",
+      "status": "planned",
+      "summary": "A planned loopback test with a real DU (Level 3) using the virtual radio. Not yet claimed."
     },
     {
       "id": "radio-bench-validation",

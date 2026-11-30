@@ -1,6 +1,6 @@
 ---
 title: "The process is part of the product."
-description: "Specifications before implementation. Tests before confidence. NeoRU is developed with explicit review gates and a provenance record for every change."
+description: "Specifications before implementation. Tests before confidence. NeoRU is developed with explicit review gates; every change is reviewed and recorded."
 eyebrow: "How we build"
 ---
 
@@ -30,4 +30,4 @@ This work is confined to the configuration hand-off between the control process 
 
 ## Measure before comparing
 
-The baseline measurement method and NeoRU's B0 measurement of the ProtO-RU reference stack are complete. Level-3 null-radio runs exist; radio-bench validation remains planned. Any future NeoRU O-RU comparison must use the same conditions as the reference.
+The baseline measurement method and NeoRU's B0 measurement of the ProtO-RU reference stack are complete. First Level-3 null-radio runs are done; acceptance is in progress. Radio-bench validation remains planned. Any future NeoRU O-RU comparison must use the same conditions as the reference.

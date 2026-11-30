@@ -25,10 +25,10 @@ Those gates protect developers and users from silent breakage. They are not them
 | --- | --- |
 | **1** | Components and goldens on ordinary compute |
 | **2** | Replay of recorded fronthaul traffic (data only) |
-| **3** | End to end with a real DU and a **null radio** (no RF, no loopback) |
+| **3** | End to end with a real DU: **null radio** (no RF, no loopback), or a **planned** loopback with the virtual radio |
 | **4** | Real radio bench, under controlled conditions |
 
-The virtual radio's Part A **loopback** is a Level 1 / component path, not the null-radio Level 3 path.
+A **planned** loopback test with a real DU (Level 3) uses the virtual radio with the DU. It is not a Level 1 component path, and it is not the null-radio path. That loopback is not yet claimed.
 
 Level 3 and Level 4 results will be published only with configurations and methods. Bench access is not implied by reading these docs.
 
