@@ -1,5 +1,0 @@
-{
-  "title": "Architecture",
-  "defaultOpen": true,
-  "pages": ["index", "timing-and-core", "configuration-handoff", "virtual-radio"]
-}

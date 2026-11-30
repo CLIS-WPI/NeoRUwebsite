@@ -1,39 +1,43 @@
 ---
 title: Getting started
-description: What NeoRU is, what exists today, and how these docs are organised.
+description: What NeoRU is, what exists today, and how these docs are organised for users.
 ---
 
 <Lead>NeoRU is an open, software-defined O-RU: the radio-unit end of an O-RAN split 7.2x fronthaul. It is developed in the CLIS Lab at Worcester Polytechnic Institute and licensed under Apache 2.0.</Lead>
 
 ## Why NeoRU exists
 
-Open software for the central and distributed units is mature. Projects such as srsRAN Project, OpenAirInterface and OCUDU give researchers a CU and DU they can read, change and measure. The radio unit is different. Most O-RUs are proprietary, fixed-function boxes, so their timing, their raw I/Q samples and their internal behaviour stay out of view.
+Open software for the central and distributed units is mature. Researchers can read, change and measure a CU and a DU. Most radio units are still closed boxes: timing, raw I/Q and internal stages stay out of view.
 
-NeoRU is an attempt to open that last box: a radio unit whose every stage can be inspected, tested without hardware and measured under stated conditions. The [O-RAN split 7.2x](/NeoRUwebsite/docs/oran-split/) page explains where it sits.
+NeoRU opens that box in software: stages you can inspect, a [virtual radio](/NeoRUwebsite/docs/how-to-run/) for tests without RF hardware, and claims that stay tied to stated conditions. The [O-RAN split 7.2x](/NeoRUwebsite/docs/oran-split/) page places it in the network.
 
 ## What exists today
 
-The foundation stage is complete. Each item below is finished as a component:
+These docs describe **users of NeoRU**, not the project's internal engineering process.
+
+- **Foundation components** are complete on their own (for example the BFP codec and the deterministic virtual radio). See the [roadmap](/NeoRUwebsite/docs/roadmap/).
+- **Phase 1** (the real-time core) is in progress.
+- **End-to-end NeoRU** as a measured radio unit is **not** claimed yet. Integration against a real DU and radio-bench measurement are later validation levels.
 
 <MilestoneList group="Foundation" />
 
-Phase 1, the real-time core, is in progress. Integration, real-DU validation and radio-bench measurement come after it. The [roadmap](/NeoRUwebsite/docs/roadmap/) shows every milestone.
-
-<Callout title="The code is not public yet">
-  The NeoRU repository will open as components are released. Build guides, configuration references and the seven interface specifications will be published in these docs at the same time.
+<Callout title="No public runbook yet">
+  A downloadable release, install packages and a full operator guide are not published. When they are, [how to run](/NeoRUwebsite/docs/how-to-run/) will hold the user-facing steps. The implementation repository is [CLIS-WPI/NeoRU](https://github.com/CLIS-WPI/NeoRU/); access and release timing follow the project's publication plan.
 </Callout>
 
 ## Reading status labels
 
-Every component in these docs carries one of three labels.
-
-- <Status s="done" /> The milestone is complete on its own terms. It does not mean NeoRU is integrated or measured end to end.
+- <Status s="done" /> Complete as a **component** or milestone. It does not mean NeoRU is integrated or measured end to end.
 - <Status s="in_progress" /> Under active development. Behaviour and interfaces may still change.
-- <Status s="planned" /> Designed or scheduled, but not started. No completion date is announced.
+- <Status s="planned" /> Designed or scheduled, not started. No completion date is announced.
+
+**Targets** (for example “about one CPU core” or larger MIMO sizes) are labelled as targets until a published NeoRU measurement with conditions and a run id says otherwise.
 
 ## How these docs are organised
 
-**Introduction** covers what NeoRU is, the split it implements and the principles behind it. **System** describes the architecture and each component. **Engineering** explains how NeoRU is built, checked and measured. **Project** holds the roadmap, frequently asked questions and a glossary.
+**Introduction** — what NeoRU is and where it sits. **Using NeoRU** — profiles, hardware, DUs, interfaces and limits. **Results and checks** — published figures and how NeoRU is verified. **Project** — roadmap, FAQ and glossary.
+
+Internal design memos, host setup and agent tooling are intentionally absent here.
 
 ## Repository and licence
 

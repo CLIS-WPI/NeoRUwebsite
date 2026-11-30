@@ -1,6 +1,6 @@
 ---
 title: NeoRU Documentation
-description: How NeoRU, an open software radio unit for O-RAN split 7.2x, is designed, built and measured.
+description: User documentation for NeoRU, an open software radio unit for O-RAN split 7.2x — what it is today, how it is meant to be run, and what has been measured.
 ---
 
 <StatusSummary />
@@ -8,29 +8,28 @@ description: How NeoRU, an open software radio unit for O-RAN split 7.2x, is des
 ## Start here
 
 <Cards className="nr-cards-3">
-  <Card title="Getting started" href="/NeoRUwebsite/docs/getting-started/" description="What NeoRU is, what exists today, and how to read these docs." />
-  <Card title="O-RAN split 7.2x" href="/NeoRUwebsite/docs/oran-split/" description="Where the radio unit sits, and why an open one matters." />
-  <Card title="Design principles" href="/NeoRUwebsite/docs/design-principles/" description="The rules every NeoRU component is held to." />
+  <Card title="Getting started" href="/NeoRUwebsite/docs/getting-started/" description="What NeoRU is, what exists today, and how to read status labels." />
+  <Card title="O-RAN split 7.2x" href="/NeoRUwebsite/docs/oran-split/" description="Where the radio unit sits, and what NeoRU is responsible for." />
+  <Card title="How to run" href="/NeoRUwebsite/docs/how-to-run/" description="Profiles, the virtual radio, and what is not a release yet." />
 </Cards>
 
-## Explore the system
+## Using NeoRU
 
 <Cards>
-  <Card title="Architecture overview" href="/NeoRUwebsite/docs/architecture/" description="Two processes and one explicitly checked boundary." />
-  <Card title="Timing and real-time core" href="/NeoRUwebsite/docs/architecture/timing-and-core/" description="Slot clock, event ring, executor, core plan and host profile." />
-  <Card title="Configuration hand-off" href="/NeoRUwebsite/docs/architecture/configuration-handoff/" description="The single lock-free component, and how it is checked." />
-  <Card title="Virtual radio and BFP codec" href="/NeoRUwebsite/docs/architecture/virtual-radio/" description="Bit-exact testing without radio hardware, and fronthaul compression." />
+  <Card title="Hardware and DUs" href="/NeoRUwebsite/docs/hardware-and-dus/" description="Servers, radios and distributed units — supported targets versus what is tested." />
+  <Card title="Interfaces and limits" href="/NeoRUwebsite/docs/interfaces-and-limits/" description="Fronthaul planes, the first carrier profile, and labelled targets beyond it." />
+  <Card title="Results" href="/NeoRUwebsite/docs/results/" description="Published figures with conditions; NeoRU end-to-end results are not claimed yet." />
+  <Card title="How NeoRU is verified" href="/NeoRUwebsite/docs/verification/" description="Goldens, automated gates and validation levels — without lab internals." />
 </Cards>
 
-## Engineering and evidence
+## Project
 
 <Cards>
-  <Card title="Engineering process" href="/NeoRUwebsite/docs/engineering/" description="Specifications first, tests before confidence, gates on every change." />
-  <Card title="Benchmarks and methodology" href="/NeoRUwebsite/docs/engineering/benchmarks/" description="The reference baseline, its conditions, and the rules for comparison." />
-  <Card title="Roadmap" href="/NeoRUwebsite/docs/roadmap/" description="Every milestone and its status, from the same data as the website." />
-  <Card title="FAQ" href="/NeoRUwebsite/docs/faq/" description="Short answers on availability, hardware, performance and scope." />
+  <Card title="Roadmap" href="/NeoRUwebsite/docs/roadmap/" description="Milestones and status from the same data as the website." />
+  <Card title="FAQ" href="/NeoRUwebsite/docs/faq/" description="Availability, hardware, performance and scope." />
+  <Card title="Glossary" href="/NeoRUwebsite/docs/glossary/" description="Terms used in these docs." />
 </Cards>
 
 ## The goal
 
-NeoRU aims to run one **20 MHz, 2×2** carrier of O-RAN split 7.2x on about **one CPU core**. That is a target, not a result. NeoRU has not yet been measured end to end, and any comparison will be made under the same conditions as the [reference baseline](/NeoRUwebsite/docs/engineering/benchmarks/).
+NeoRU aims to run one **20 MHz, 2×2** carrier of O-RAN split 7.2x on about **one CPU core**. That is a **target**, not a measured NeoRU result. NeoRU has not yet been measured end to end. Any comparison with other implementations will use the same conditions as the [reference baseline](/NeoRUwebsite/docs/results/).

@@ -8,7 +8,9 @@ This is an editorial handoff register, not public site content. Entries below re
 | Two advisor profiles | Team | Approved names and photos for both Advisor placeholders. Keep both anonymous until permission and assets are supplied. |
 | Approved profile links | Team → Contact | Public profile URLs for the named team members, if desired. |
 | Public NeoRU source repository | Home, Docs, Team | The implementation repository’s public URL when released. The supplied `NeoRUwebsite` repository contains the website and must not be presented as the implementation. |
-| Public documentation | Docs | Approved public links to the architecture RFC and seven interface specifications. No filenames or URLs have been guessed. |
+| Public documentation | Docs | Approved public links to the architecture RFC and seven interface specifications. User docs on this site intentionally omit those until released. No filenames or URLs have been guessed. |
+| Operator runbook | Docs → How to run | Concrete profile filenames and start commands for a public release (virtual radio / null radio). Keep lab host and sandbox steps out of the website. |
+| NeoRU end-to-end result | Docs → Results | Approved NeoRU measurement with conditions and run id. Until then retain “not measured end to end”. |
 | Detailed architecture | Architecture diagram and explanatory note | Approved process boundaries, interface names and plane ownership. The current graphic is explicitly conceptual. |
 | GenMC memory models and verification report | Architecture; How we build | The names of the two models and any approved public verification evidence. Current claims remain limited to the configuration hand-off, with the milestone in progress. |
 | Reference baseline record | Benchmarks | An approved public run record/report, run identifier, measurement date, run duration and fuller method details. Preserve the provided CPU and power scopes and test conditions. Remove identifying infrastructure and access details before publication. |

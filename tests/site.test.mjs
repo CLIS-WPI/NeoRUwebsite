@@ -61,14 +61,12 @@ test('Fumadocs documentation pages and static search index are built with site n
   const docRoutes = [
     'docs',
     'docs/getting-started',
-    'docs/architecture',
-    'docs/architecture/timing-and-core',
-    'docs/architecture/virtual-radio',
-    'docs/engineering',
-    'docs/engineering/benchmarks',
     'docs/oran-split',
-    'docs/design-principles',
-    'docs/architecture/configuration-handoff',
+    'docs/how-to-run',
+    'docs/hardware-and-dus',
+    'docs/interfaces-and-limits',
+    'docs/results',
+    'docs/verification',
     'docs/roadmap',
     'docs/faq',
     'docs/glossary',
@@ -124,6 +122,10 @@ test('published benchmarks preserve the reference identity, caveat, and power sc
   assert.match(body, /33\.5/);
   assert.match(body, /O-RU and DU together/i);
   for (const required of [/20\s*MHz/i, /2\s*[×x]\s*2/, /30\s*kHz/i, /saturated test UE/i, /isolated cores/i, /AMD EPYC 9354/i]) assert.match(body, required);
+  const docsResults = text(read(pageFile('docs/results')));
+  assert.match(docsResults, /NeoRU has not yet been measured end to end\./);
+  assert.match(docsResults, /ProtO-RU/);
+  assert.match(docsResults, /3\.38/);
 });
 
 test('withheld preliminary event-ring result is absent from published assets', () => {
@@ -164,14 +166,12 @@ test('the sitemap covers every public content and docs page and excludes the 404
   const expectedRoutes = [
     ...pages,
     'docs/getting-started',
-    'docs/architecture',
-    'docs/architecture/timing-and-core',
-    'docs/architecture/virtual-radio',
-    'docs/engineering',
-    'docs/engineering/benchmarks',
     'docs/oran-split',
-    'docs/design-principles',
-    'docs/architecture/configuration-handoff',
+    'docs/how-to-run',
+    'docs/hardware-and-dus',
+    'docs/interfaces-and-limits',
+    'docs/results',
+    'docs/verification',
     'docs/roadmap',
     'docs/faq',
     'docs/glossary',

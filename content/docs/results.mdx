@@ -1,0 +1,44 @@
+---
+title: Results
+description: Published figures with conditions. NeoRU has not been measured end to end; the table below is a reference baseline only.
+---
+
+<Callout type="warn" title="Reference baseline only">
+  NeoRU has not yet been measured end to end. The figures below belong to the reference implementation, ProtO-RU. They are not NeoRU results.
+</Callout>
+
+<BaselineMetrics />
+
+## Conditions
+
+<BaselineConditions />
+
+## Reading the baseline
+
+CPU use is the median number of CPU cores used by the reference O-RU. Package power is measured above idle and covers the **O-RU and DU together**. It is not an isolated radio-unit power figure, and it should not be compared with NeoRU's one-core **target**.
+
+## NeoRU measurements
+
+No end-to-end NeoRU run id is published on this site yet. When NeoRU results appear here, each will include:
+
+1. the test configuration (bandwidth, MIMO, SCS, traffic);
+2. the host class and core configuration (without lab hostnames or addresses);
+3. the measurement method and scope;
+4. a **run id**.
+
+Component-level correctness (bit-exact goldens, sanitizers) is described under [how NeoRU is verified](/NeoRUwebsite/docs/verification/). Those gates are not substitutes for an end-to-end NeoRU baseline.
+
+## Rules for comparison
+
+1. NeoRU is measured under the same conditions as the reference: carrier, MIMO, subcarrier spacing, traffic, CPU and core configuration.
+2. Every result is published with its test configuration, measurement method and scope.
+3. Each figure is labelled as a reference baseline, a preliminary run or a NeoRU result.
+4. No speedup or efficiency ratio is stated until both sides have been measured this way.
+
+## Evidence
+
+<EvidenceNote />
+
+## Related publications
+
+Peer-reviewed or archival papers about NeoRU appear on the [publications page](/NeoRUwebsite/publications/) when they are public. This documentation does not reproduce manuscript results beyond a one-line summary linked from that page.
