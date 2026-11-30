@@ -180,7 +180,6 @@ export const BlackBoxSection: React.FC<BlackBoxSectionProps> = ({
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const [isOpen, setIsOpen] = useState(false);
-  const [hasAutoPlayed, setHasAutoPlayed] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -255,31 +254,35 @@ export const BlackBoxSection: React.FC<BlackBoxSectionProps> = ({
     return () => window.clearTimeout(t);
   }, [isOpen, computeTraces]);
 
-  // Auto-open smoothly shortly after entering viewport (respecting reduced motion)
+  // Open the radio enclosure automatically when scrolled into view (respecting reduced motion)
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setReducedMotion(prefersReduced);
     if (prefersReduced) {
       setIsOpen(true);
-      setHasAutoPlayed(true);
       return;
     }
 
     const el = sectionRef.current;
-    if (!el || hasAutoPlayed) return;
+    if (!el) return;
 
     let timer: number | undefined;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
+        const entry = entries[0];
+        if (!entry) return;
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          if (timer) window.clearTimeout(timer);
           timer = window.setTimeout(() => {
             setIsOpen(true);
-            setHasAutoPlayed(true);
-          }, 750);
-          observer.disconnect();
+          }, 420);
+        } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.5) {
+          if (timer) window.clearTimeout(timer);
+          setIsOpen(false);
         }
       },
-      { threshold: 0.28 },
+      { threshold: [0, 0.35] },
     );
 
     observer.observe(el);
@@ -287,7 +290,7 @@ export const BlackBoxSection: React.FC<BlackBoxSectionProps> = ({
       observer.disconnect();
       if (timer) window.clearTimeout(timer);
     };
-  }, [hasAutoPlayed]);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reducedMotion) return;
@@ -318,50 +321,9 @@ export const BlackBoxSection: React.FC<BlackBoxSectionProps> = ({
         {/* Section Header */}
         <header className="bb-header">
           <h2 id="bb-section-title" className="bb-title">
-            Unlocking the Programmable Radio Edge
+            Ready for Open Radio Unit?
           </h2>
-          <p className="bb-subtitle">
-            Open the O-RU enclosure to unleash capabilities locked away by proprietary hardware.
-          </p>
         </header>
-
-        {/* Apple-Style Frosted Segmented Toggle with High-Contrast Active Open NeoRU State */}
-        <div className="bb-controls">
-          <div
-            role="tablist"
-            aria-label="O-RU Hardware State"
-            className={`bb-segmented-toggle ${isOpen ? 'is-open' : 'is-locked'}`}
-          >
-            <span className="bb-toggle-thumb" aria-hidden="true" />
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isOpen}
-              onClick={() => setIsOpen(false)}
-              className={`bb-toggle-btn bb-toggle-locked ${!isOpen ? 'is-selected' : ''}`}
-            >
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3.5" y="7.5" width="9" height="6.5" rx="1.8" />
-                <path d="M5.5 7.5V5.3a2.5 2.5 0 0 1 5 0v2.2" />
-              </svg>
-              <span>Locked Black Box</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isOpen}
-              onClick={() => setIsOpen(true)}
-              className={`bb-toggle-btn bb-toggle-open ${isOpen ? 'is-selected' : ''}`}
-            >
-              <span className={`bb-toggle-pulse-dot ${isOpen ? 'is-active' : ''}`} aria-hidden="true" />
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3.5" y="7.5" width="9" height="6.5" rx="1.8" />
-                <path d="M5.5 7.5V4.8a2.5 2.5 0 0 1 4.8-0.9" />
-              </svg>
-              <span>Open NeoRU</span>
-            </button>
-          </div>
-        </div>
 
         {/* STAGE: Layered 2.5D Hardware (z-10) + Crisp SVG PCB Traces (z-20) + 6 Cards (z-30) */}
         <div

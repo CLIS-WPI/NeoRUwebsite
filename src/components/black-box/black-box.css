@@ -66,7 +66,7 @@
 .bb-header {
   text-align: center;
   max-width: 960px;
-  margin: 0 auto 16px;
+  margin: 0 auto 24px;
 }
 
 .bb-title {
@@ -82,118 +82,6 @@
   .bb-title {
     white-space: nowrap;
   }
-}
-
-.bb-subtitle {
-  margin: 8px auto 0;
-  max-width: 560px;
-  font-size: clamp(14.5px, 1.2vw, 17px);
-  color: #475569;
-  line-height: 1.5;
-  text-wrap: balance;
-}
-
-/* Apple-Style Frosted Segmented Control with Distinct Open NeoRU Accent */
-.bb-controls {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.bb-segmented-toggle {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(232, 232, 237, 0.82);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.06),
-    0 1px 0 rgba(255, 255, 255, 0.9);
-  min-width: 326px;
-}
-
-.bb-toggle-thumb {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc(50% - 4px);
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow:
-    0 3px 10px rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.08),
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.9);
-  transition:
-    transform 0.36s cubic-bezier(0.32, 0.72, 0, 1),
-    background 0.28s ease,
-    box-shadow 0.28s ease;
-  pointer-events: none;
-}
-
-.bb-segmented-toggle.is-open .bb-toggle-thumb {
-  transform: translateX(100%);
-  background: linear-gradient(135deg, #0284c7 0%, #0066cc 100%);
-  box-shadow:
-    0 4px 14px rgba(2, 132, 199, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-
-.bb-toggle-btn {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 18px;
-  border-radius: 999px;
-  border: 0;
-  background: transparent;
-  color: #64748b;
-  font-size: 13.5px;
-  font-weight: 560;
-  letter-spacing: -0.012em;
-  white-space: nowrap;
-  transition: color 0.22s ease;
-}
-
-.bb-toggle-btn:hover {
-  color: #0f172a;
-}
-
-.bb-toggle-locked.is-selected {
-  color: #0f172a;
-  font-weight: 640;
-}
-
-.bb-toggle-open.is-selected {
-  color: #ffffff;
-  font-weight: 640;
-}
-
-.bb-toggle-open.is-selected:hover {
-  color: #ffffff;
-}
-
-.bb-toggle-pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #0ea5e9;
-  opacity: 0.45;
-  transition: background-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
-}
-
-.bb-toggle-pulse-dot.is-active {
-  background: #67e8f9;
-  opacity: 1;
-  box-shadow: 0 0 8px rgba(103, 232, 249, 0.95);
 }
 
 /* Stage Wrapper + Desktop SVG PCB Traces */
@@ -432,16 +320,5 @@
 @media (max-width: 639px) {
   .bb-section {
     padding: 44px 0 52px;
-  }
-  .bb-segmented-toggle {
-    min-width: 294px;
-  }
-  .bb-toggle-btn {
-    font-size: 12.5px;
-    padding: 8px 12px;
-  }
-  .bb-status-badge {
-    font-size: 11.5px;
-    padding: 5px 12px;
   }
 }
