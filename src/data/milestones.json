@@ -36,7 +36,7 @@
       "title": "Reference measurement baseline",
       "group": "Foundation",
       "status": "done",
-      "summary": "NeoRU's B0 measurement method and first baseline of the ProtO-RU reference stack."
+      "summary": "Standardized measurement methodology and initial reference baseline for repeatable O-RU benchmarking."
     },
     {
       "id": "bfp-codec",
