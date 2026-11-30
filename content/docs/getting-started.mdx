@@ -15,30 +15,32 @@ NeoRU opens that box in software: stages you can inspect, a [virtual radio](/Neo
 
 These docs describe **users of NeoRU**, not the project's internal engineering process.
 
-- **Foundation components** are complete on their own (for example the BFP codec and the deterministic virtual radio). See the [roadmap](/NeoRUwebsite/docs/roadmap/).
-- **Phase 1** (the real-time core) is in progress.
-- **End-to-end NeoRU** as a measured radio unit is **not** claimed yet. Integration against a real DU and radio-bench measurement are later validation levels.
+- **Foundation** components are complete on their own (for example the BFP codec and the deterministic virtual radio). See the [roadmap](/NeoRUwebsite/docs/roadmap/).
+- **Phase 1** (the real-time core) is **complete**.
+- **Phase 2** has built AF_XDP fronthaul, the slot table and Level-3 null-radio runs; the **real-time virtual radio** is still in progress.
+- **Phase 3** (the signal chain) is **in progress**.
+- **End-to-end NeoRU** as a measured radio unit on the real radio bench is **not** claimed yet.
 
 <MilestoneList group="Foundation" />
 
 <Callout title="No public runbook yet">
-  A downloadable release, install packages and a full operator guide are not published. When they are, [how to run](/NeoRUwebsite/docs/how-to-run/) will hold the user-facing steps. The implementation repository is [CLIS-WPI/NeoRU](https://github.com/CLIS-WPI/NeoRU/); access and release timing follow the project's publication plan.
+  A downloadable release, install packages and a full operator guide are not published. When they are, [how to run](/NeoRUwebsite/docs/how-to-run/) will hold the user-facing steps. The implementation repository is **private for now**; access and release timing follow the project's publication plan.
 </Callout>
 
 ## Reading status labels
 
-- <Status s="done" /> Complete as a **component** or milestone. It does not mean NeoRU is integrated or measured end to end.
+- <Status s="done" /> Complete as a **component** or milestone. It does not mean NeoRU is measured on the radio bench.
 - <Status s="in_progress" /> Under active development. Behaviour and interfaces may still change.
 - <Status s="planned" /> Designed or scheduled, not started. No completion date is announced.
 
-**Targets** (for example “about one CPU core” or larger MIMO sizes) are labelled as targets until a published NeoRU measurement with conditions and a run id says otherwise.
+**Targets** (for example “about one CPU core” or larger MIMO sizes) are labelled as targets until a published NeoRU measurement with stated conditions says otherwise.
 
 ## How these docs are organised
 
 **Introduction** — what NeoRU is and where it sits. **Using NeoRU** — profiles, hardware, DUs, interfaces and limits. **Results and checks** — published figures and how NeoRU is verified. **Project** — roadmap, FAQ and glossary.
 
-Internal design memos, host setup and agent tooling are intentionally absent here.
+Internal design memos, host setup and internal engineering tooling are intentionally absent here.
 
-## Repository and licence
+## Licence
 
-The project lives at [CLIS-WPI/NeoRU](https://github.com/CLIS-WPI/NeoRU/) and is licensed under Apache 2.0. O-RAN is a trademark of the O-RAN Alliance, used here descriptively.
+NeoRU is licensed under Apache 2.0. The implementation repository is private for now. O-RAN is a trademark of the O-RAN Alliance, used here descriptively.

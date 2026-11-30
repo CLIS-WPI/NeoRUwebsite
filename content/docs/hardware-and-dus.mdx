@@ -19,7 +19,8 @@ Host tuning (core isolation, NUMA, timers) matters for real-time behaviour. Exac
 
 | Radio | Role |
 | --- | --- |
-| **Virtual / null radio** | Default for correctness and CI; no RF |
+| **Virtual radio** | Default for bit-exact correctness (includes a Part A loopback); no RF |
+| **Null radio** | Level 3 path with a real DU and no RF; not a loopback |
 | **USRP N310** | Planned Level 4 conducted tests (2×2 first, then 4×4 on one unit). Bench access is controlled; not a general user requirement |
 | Multi-radio arrays / RFSoC | Roadmap for larger arrays; **targets**, not available NeoRU products |
 
@@ -31,7 +32,7 @@ NeoRU is an **O-RU**. It is meant to speak O-RAN Open Fronthaul to a DU that imp
 
 - **Interoperability is stated only after a DU is actually tested** with NeoRU under named conditions.
 - Validation plans use **released DU images as black boxes** (pinned by digest where applicable). NeoRU does not redistribute or re-implement those DUs.
-- Until Level 3 results are published, treat any DU name as a **planned** test peer, not a certified pairing.
+- Level-3 null-radio runs exercise a real DU as a black box. Until named pairings are published for users, treat any DU name as a **test peer**, not a certified product pairing.
 
 ## What is not claimed
 

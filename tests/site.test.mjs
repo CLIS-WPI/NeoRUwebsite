@@ -110,22 +110,26 @@ test('every internal page link and local resource resolves under the project bas
 test('published benchmarks preserve the reference identity, caveat, and power scope', () => {
   const benchmark = data('benchmarks');
   assert.equal(benchmark.implementation, 'ProtO-RU');
-  assert.match(benchmark.label, /baseline.*reference implementation/i);
+  assert.match(benchmark.label, /NeoRU B0 measurement of ProtO-RU/i);
   assert.equal(benchmark.metrics.length, 2, 'Only the two supplied baseline metrics are publishable');
   assert.ok(benchmark.metrics.some((metric) => metric.value === '3.38'));
   assert.ok(benchmark.metrics.some((metric) => /33\.5/.test(metric.value) && /O-RU and DU together/i.test(metric.scope)));
+  assert.match(benchmark.evidenceNote, /NeoRU's own B0/i);
+  assert.doesNotMatch(JSON.stringify(benchmark), /2026112[23]T/);
   const body = text(read(pageFile('benchmarks')));
-  assert.match(body, /NeoRU has not yet been measured end to end\./);
+  assert.match(body, /NeoRU has not yet been measured end to end/);
   assert.match(body, /ProtO-RU/);
-  assert.match(body, /baseline.*reference implementation/i);
+  assert.match(body, /NeoRU's own B0|B0 measurement/i);
   assert.match(body, /3\.38/);
   assert.match(body, /33\.5/);
   assert.match(body, /O-RU and DU together/i);
   for (const required of [/20\s*MHz/i, /2\s*[×x]\s*2/, /30\s*kHz/i, /saturated test UE/i, /isolated cores/i, /AMD EPYC 9354/i]) assert.match(body, required);
   const docsResults = text(read(pageFile('docs/results')));
-  assert.match(docsResults, /NeoRU has not yet been measured end to end\./);
+  assert.match(docsResults, /NeoRU has not yet been measured end to end/);
   assert.match(docsResults, /ProtO-RU/);
+  assert.match(docsResults, /B0 measurement/i);
   assert.match(docsResults, /3\.38/);
+  assert.doesNotMatch(docsResults, /2026112[23]T/);
 });
 
 test('withheld preliminary event-ring result is absent from published assets', () => {
@@ -140,7 +144,7 @@ test('the site loads no external page resources or tracking code', () => {
     const body = read(file);
     assert.doesNotMatch(body, /google-analytics|googletagmanager|connect\.facebook\.net|plausible\.io|hotjar|clarity\.ms|sendBeacon\s*\(/i, relative(dist, file));
     if (file.endsWith('.html')) {
-      const approvedExternal = new Set(['https://github.com/CLIS-WPI/NeoRU', 'https://users.wpi.edu/~btang1']);
+      const approvedExternal = new Set(['https://github.com/CLIS-WPI/NeoRUwebsite', 'https://users.wpi.edu/~btang1']);
       for (const [tag] of body.matchAll(/<a\b[^>]*>/gi)) {
         const ref = attributes(tag).href;
         if (ref && /^(?:https?:)?\/\//i.test(ref)) {

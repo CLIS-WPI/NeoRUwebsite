@@ -20,7 +20,7 @@ The first end-to-end carrier NeoRU aims to run is:
 | Subcarrier spacing | 30 kHz | Slot duration 0.5 ms |
 | Compression | BFP, iq_width 9 | O-RAN CUS U-plane |
 
-That configuration is a **target** for the integrated radio unit. Individual software stages may already be exercised against goldens and loopbacks; that is not the same as a measured end-to-end NeoRU run.
+That configuration is a **target** for the integrated radio unit. Individual software stages may already be exercised against goldens; the virtual radio's Part A path includes a **loopback** test. That is not the same as a measured NeoRU radio-bench run.
 
 Larger antenna counts (4×4, 8×8, 64×64) and wider carriers are **roadmap targets**. They are not claimed as shipped NeoRU behaviour on this site.
 
@@ -28,8 +28,8 @@ Larger antenna counts (4×4, 8×8, 64×64) and wider carriers are **roadmap targ
 
 NeoRU is built so most correctness work does **not** need RF hardware:
 
-- **Deterministic virtual radio** — a software stand-in for the radio. The same input yields the same output, bit for bit, so CI and developers can regress without a USRP.
-- **Null-radio integration** — connect NeoRU to a DU over fronthaul in software (no over-the-air path). This is the path toward Level 3 validation.
+- **Deterministic virtual radio** — a software stand-in for the radio. The same input yields the same output, bit for bit, so CI and developers can regress without a USRP. Its Part A path includes a loopback test.
+- **Null radio** — connect NeoRU to a DU over fronthaul with no RF and **no loopback**. This is the Level 3 software path (a real DU, a null radio).
 
 When a release ships, the user-facing docs will name the profile files and commands to start a virtual-radio or null-radio session. Those commands are not published here yet.
 
@@ -39,4 +39,4 @@ Running against a physical radio (for example a USRP N310) is a **Level 4** acti
 
 ## What these docs will not cover
 
-Lab host layout, development containers, model sandboxes, agent bridges and similar engineering tooling stay in the NeoRU repository for maintainers. Users of NeoRU only need a released binary or source package, a profile, and (optionally) a DU or virtual radio.
+Lab host layout, development containers and internal engineering tooling stay with the maintainers. Users of NeoRU only need a released binary or source package, a profile, and (optionally) a DU or virtual radio.

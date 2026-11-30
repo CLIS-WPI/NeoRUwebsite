@@ -25,8 +25,8 @@ Edit **only** `src/data/milestones.json` for milestone content. Home and Roadmap
 - `asOf` is the date of the reviewed status snapshot, in `YYYY-MM-DD` form. It is not the build date and should not advance automatically.
 - Each milestone needs a unique `id`, `title`, `group`, `status` and `summary`.
 - The allowed statuses are `done`, `in_progress` and `planned`.
-- Keep the current groups `Foundation`, `Phase 1`, `Phase 2`, `Level 3`, `Level 4` and `Later` unless the project structure itself changes.
-- Keep Phase 2 development separate from Level 3 and Level 4 validation.
+- Keep the current groups `Foundation`, `Phase 1`, `Phase 2`, `Phase 3`, `Level 3`, `Level 4` and `Later` unless the project structure itself changes.
+- Keep Phase 2 / Phase 3 development separate from Level 3 and Level 4 validation.
 - Array order is the intended display order within each group.
 - `stages` holds one optional `summary` sentence per group. It appears at the top of that stage’s panel in the roadmap stepper (`src/components/RoadmapStepper.astro`).
 - The stepper derives everything else from the milestones: a stage is done when all of its milestones are done, the solid part of the track ends at the first stage that is not done, and that stage opens by default.
@@ -87,14 +87,14 @@ Targets, planned work, completed components and measured system behaviour are di
 
 ## Update the documentation
 
-Documentation pages are MDX files under `content/docs/`. They are written for **users of NeoRU**, not for NeoRU developers: no decision memos, provenance, host layout or sandbox tooling. The root `meta.json` sets the sidebar order and its section separators (`---Introduction---`, `---Using NeoRU---`, `---Results and checks---`, `---Project---`).
+Documentation pages are MDX files under `content/docs/`. They are written for **users of NeoRU**, not for NeoRU developers: no decision memos, provenance, host layout or internal engineering tooling. The root `meta.json` sets the sidebar order and its section separators (`---Introduction---`, `---Using NeoRU---`, `---Results and checks---`, `---Project---`).
 
 Status, milestone and benchmark figures in the docs are not typed by hand. They come from `src/data/` through the components in `src/components/docs-blocks.tsx`:
 
 - `<StatusSummary />`, `<MilestoneList group="Phase 1" />` or `<MilestoneList ids="…" />`, `<StageSummary group="..." />` and `<AsOf />` read `milestones.json`.
-- `<BaselineMetrics />`, `<BaselineConditions />` and `<EvidenceNote />` read `benchmarks.json` (reference baseline only until a NeoRU end-to-end result is approved).
+- `<BaselineMetrics />`, `<BaselineConditions />` and `<EvidenceNote />` read `benchmarks.json` (NeoRU B0 of ProtO-RU until a NeoRU O-RU result is approved).
 - `<Status s="done" />`, `<Lead>`, `<SplitDiagram />`, `<ArchStack />`, `<Glossary>` and `<Term>` are presentational.
 
-Label goals as **targets**. Publish NeoRU performance only with conditions and a run id. Do not paste unsubmitted paper results beyond a one-line summary that points at the publications page.
+Label goals as **targets**. Publish NeoRU performance only with stated conditions; keep run identifiers off the site until approved. Do not paste unsubmitted paper results beyond a one-line summary that points at the publications page.
 
 When you add a docs page, also add its route to the two route lists in `tests/site.test.mjs`. Only the approved external links listed in that test may appear on any page.

@@ -7,7 +7,7 @@ description: Short answers about availability, hardware, performance and scope.
 
 ### Can I download and run NeoRU today?
 
-Not as a packaged public release. Foundation components exist in the [implementation repository](https://github.com/CLIS-WPI/NeoRU/); operator runbooks will land with a release. See [how to run](/NeoRUwebsite/docs/how-to-run/).
+Not as a packaged public release. The implementation repository is **private for now**; operator runbooks will land with a release. See [how to run](/NeoRUwebsite/docs/how-to-run/).
 
 ### What licence does NeoRU use?
 
@@ -21,23 +21,23 @@ A general-purpose server is the primary **target**. GPU and FPGA paths are optio
 
 ### Can it be tested without a radio?
 
-Yes. The deterministic virtual radio replaces RF hardware for bit-exact checks. That is the intended everyday path for correctness.
+Yes. The deterministic virtual radio replaces RF hardware for bit-exact checks (including a Part A loopback). The null radio is a separate Level 3 path with a real DU and no RF — it is not a loopback. That is the intended everyday correctness path without a USRP.
 
 ## Performance
 
 ### How fast is NeoRU?
 
-NeoRU has not been measured end to end on this site. The **target** is one 20 MHz, 2×2 carrier on about one CPU core. The reference implementation used a median of 3.38 cores under the conditions on the [results](/NeoRUwebsite/docs/results/) page. No comparison is claimed until NeoRU is measured under the same conditions.
+NeoRU has not been measured end to end as an O-RU on this site. The **target** is one 20 MHz, 2×2 carrier on about one CPU core. NeoRU's B0 measurement of ProtO-RU used a median of 3.38 cores under the conditions on the [results](/NeoRUwebsite/docs/results/) page. No comparison is claimed until NeoRU itself is measured under the same conditions.
 
 ### What is ProtO-RU?
 
-An existing open-source software O-RU. NeoRU uses published figures from it as the **reference baseline** for fair comparison later. Those figures are not NeoRU results.
+An existing open-source software O-RU. NeoRU's **reference baseline** on this site is NeoRU's own B0 measurement of that stack — not figures ProtO-RU published, and not NeoRU O-RU results.
 
 ## Scope
 
 ### Which DUs will NeoRU work with?
 
-Only DUs that have been tested with NeoRU under named conditions. Planned Level 3 work uses released DU images as black boxes. No interoperability certificate is implied today.
+Only DUs that have been tested with NeoRU under named conditions. Level 3 work uses released DU images as black boxes with a null radio. No interoperability certificate is implied today.
 
 ### Does NeoRU support massive MIMO or ISAC?
 
@@ -45,7 +45,7 @@ Larger antenna counts and integrated sensing appear in the architecture as **ext
 
 ### Where is the deep engineering documentation?
 
-Specifications, decision records and lab tooling stay in the NeoRU repository for maintainers. These website docs stay limited to what a user of NeoRU needs.
+Specifications, decision records and internal engineering tooling stay with the maintainers. These website docs stay limited to what a user of NeoRU needs.
 
 ## The project
 

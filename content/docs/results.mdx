@@ -4,7 +4,7 @@ description: Published figures with conditions. NeoRU has not been measured end 
 ---
 
 <Callout type="warn" title="Reference baseline only">
-  NeoRU has not yet been measured end to end. The figures below belong to the reference implementation, ProtO-RU. They are not NeoRU results.
+  NeoRU has not yet been measured end to end as an O-RU. The figures below are **NeoRU's own B0 measurement** of the ProtO-RU reference stack. They are not figures ProtO-RU published, and they are not NeoRU O-RU results.
 </Callout>
 
 <BaselineMetrics />
@@ -15,16 +15,15 @@ description: Published figures with conditions. NeoRU has not been measured end 
 
 ## Reading the baseline
 
-CPU use is the median number of CPU cores used by the reference O-RU. Package power is measured above idle and covers the **O-RU and DU together**. It is not an isolated radio-unit power figure, and it should not be compared with NeoRU's one-core **target**.
+CPU use is the median number of CPU cores used by ProtO-RU under NeoRU's B0 harness. Package power is measured above idle and covers the **O-RU and DU together**. It is not an isolated radio-unit power figure, and it should not be compared with NeoRU's one-core **target**.
 
 ## NeoRU measurements
 
-No end-to-end NeoRU run id is published on this site yet. When NeoRU results appear here, each will include:
+No end-to-end NeoRU O-RU result is published on this site yet. When NeoRU results appear here, each will include:
 
 1. the test configuration (bandwidth, MIMO, SCS, traffic);
 2. the host class and core configuration (without lab hostnames or addresses);
-3. the measurement method and scope;
-4. a **run id**.
+3. the measurement method and scope.
 
 Component-level correctness (bit-exact goldens, sanitizers) is described under [how NeoRU is verified](/NeoRUwebsite/docs/verification/). Those gates are not substitutes for an end-to-end NeoRU baseline.
 

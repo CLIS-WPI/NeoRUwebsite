@@ -2,7 +2,7 @@
 
 A static, English-language project website for NeoRU, the software O-RU developed in the CLIS Lab at Worcester Polytechnic Institute. Built with Astro and TypeScript, with Markdown content, a shared milestone data file, and light and dark themes.
 
-This repository contains the **website**, not the NeoRU radio-unit implementation. The product code is not public yet. Product status and benchmark statements are based on the project brief dated **23 November 2026**.
+This repository contains the **website**, not the NeoRU radio-unit implementation. The implementation repository is private for now. Product status and benchmark statements follow `src/data/milestones.json` and `src/data/benchmarks.json` (status snapshot **29 November 2026**).
 
 ## Run locally
 
@@ -30,7 +30,7 @@ The production site is emitted into `dist/`. It needs only static hosting; it ha
 
 The main menu includes **Architecture, Benchmarks, Roadmap, Docs, and Team**. Home is reached through the NeoRU wordmark. How we build and Publications are also available through the site navigation and footer.
 
-Only the supplied ProtO-RU reference baseline is published. NeoRU has not yet been measured end to end. The preliminary event-ring result is intentionally absent from the rendered website. Goals and planned capabilities must not be rewritten as achieved results.
+Only NeoRU's B0 measurement of ProtO-RU is published as the reference baseline. NeoRU has not yet been measured end to end as an O-RU. The preliminary event-ring result is intentionally absent from the rendered website. Goals and planned capabilities must not be rewritten as achieved results.
 
 ## Publish when ready
 
