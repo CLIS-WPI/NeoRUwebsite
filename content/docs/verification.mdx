@@ -1,0 +1,39 @@
+---
+title: How NeoRU is verified
+description: How NeoRU checks correctness before it claims behaviour — for users, without lab or CI internals.
+---
+
+<Lead>NeoRU separates “a component passes its gates” from “the radio unit is measured end to end.” Only the second appears as a NeoRU result on the [results](/NeoRUwebsite/docs/results/) page.</Lead>
+
+## Specifications before code
+
+Behaviour that matters on the air or on the wire is written down first (the M1 milestone and the architecture RFC). Implementations are judged against those contracts and against **golden vectors** (bit-exact where the stage is deterministic; stated tolerances where it is numerical).
+
+## Automated gates
+
+Every change that enters the NeoRU codebase is expected to pass a fixed gate set, including:
+
+- unit tests and golden checks;
+- memory and concurrency sanitizers;
+- a non-x86 build under emulation so accidental architecture assumptions fail early.
+
+Those gates protect developers and users from silent breakage. They are not themselves a field trial.
+
+## Validation levels (user view)
+
+| Level | What it answers |
+| --- | --- |
+| **1** | Components and goldens on ordinary compute |
+| **2** | Replay of recorded fronthaul traffic (data only) |
+| **3** | End to end with a real DU: **null radio** (no RF, no loopback), or a **planned** loopback with the virtual radio |
+| **4** | Real radio bench, under controlled conditions |
+
+A **planned** loopback test with a real DU (Level 3) uses the virtual radio with the DU. It is not a Level 1 component path, and it is not the null-radio path. That loopback is not yet claimed.
+
+Level 3 and Level 4 results will be published only with configurations and methods. Bench access is not implied by reading these docs.
+
+## What verification is not
+
+- Not a substitute for O-RAN Alliance certification.
+- Not a claim that every DU or radio will interoperate without a listed test.
+- Not a place for unpublished host topology or internal engineering tooling detail.

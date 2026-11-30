@@ -97,7 +97,7 @@ export function BaselineMetrics() {
         </div>
       ))}
       <p className="nr-metrics-note">
-        {baseline.label} ({baseline.implementation}). These are not NeoRU results.
+        {baseline.label} ({baseline.implementation}). NeoRU's B0 figures for that stack — not NeoRU O-RU results.
       </p>
     </div>
   );
@@ -155,9 +155,9 @@ export function SplitDiagram() {
 /** The two processes and the one checked boundary between them. */
 export function ArchStack() {
   const rows: { name: string; detail: string; status: StatusKey; kind?: string }[] = [
-    { name: 'Control process', detail: 'Rust · configuration and lifecycle, outside the real-time path', status: 'in_progress' },
-    { name: 'Configuration hand-off', detail: 'The one lock-free boundary · checked with GenMC', status: 'in_progress', kind: 'boundary' },
-    { name: 'Real-time data plane', detail: 'Slot clock · event ring · executor · core plan', status: 'in_progress' },
+    { name: 'Control process', detail: 'Rust · configuration and lifecycle, outside the real-time path', status: 'done' },
+    { name: 'Configuration hand-off', detail: 'The one lock-free boundary · checked with GenMC', status: 'done', kind: 'boundary' },
+    { name: 'Real-time data plane', detail: 'Slot clock · event ring · executor · core plan', status: 'done' },
   ];
   return (
     <div className="nr-stack not-prose">

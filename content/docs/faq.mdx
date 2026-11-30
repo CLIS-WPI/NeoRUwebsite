@@ -7,9 +7,9 @@ description: Short answers about availability, hardware, performance and scope.
 
 ### Can I download and run NeoRU today?
 
-Not yet. The repository is not public. Foundation components are complete and the real-time core is in progress. Code, build guides and interface specifications will be published as components are released.
+Not as a packaged public release. The implementation repository is **private for now**; operator runbooks will land with a release. See [how to run](/NeoRUwebsite/docs/how-to-run/).
 
-### What licence will NeoRU use?
+### What licence does NeoRU use?
 
 Apache 2.0.
 
@@ -17,35 +17,35 @@ Apache 2.0.
 
 ### What hardware does NeoRU need?
 
-NeoRU is designed to run on general-purpose servers. GPU and FPGA acceleration are planned as optional paths, not requirements. A dedicated hardware board is a later direction, not a product that exists today.
+A general-purpose server is the primary **target**. GPU and FPGA paths are optional later. A radio is not required for virtual-radio and null-radio testing. See [hardware and DUs](/NeoRUwebsite/docs/hardware-and-dus/).
 
 ### Can it be tested without a radio?
 
-Yes. The deterministic virtual radio replaces the RF hardware with a bit-exact software model. See [virtual radio and BFP codec](/NeoRUwebsite/docs/architecture/virtual-radio/).
+Yes. The deterministic virtual radio replaces RF hardware for bit-exact checks. A **planned** loopback test with a real DU (Level 3) will use the virtual radio; it is not yet claimed. The null radio is a separate Level 3 path with a real DU and no RF — it is not a loopback. Bit-exact stages without a USRP are the intended everyday correctness path.
 
 ## Performance
 
 ### How fast is NeoRU?
 
-It has not been measured end to end yet. The goal is one 20 MHz, 2×2 carrier on about one CPU core. The reference implementation used a median of 3.38 cores under the conditions on the [benchmarks page](/NeoRUwebsite/docs/engineering/benchmarks/). No comparison is claimed until NeoRU is measured under the same conditions.
+NeoRU has not been measured end to end as an O-RU on this site. The **target** is one 20 MHz, 2×2 carrier on about one CPU core. NeoRU's B0 measurement of ProtO-RU used a median of 3.38 cores under the conditions on the [results](/NeoRUwebsite/docs/results/) page. No comparison is claimed until NeoRU itself is measured under the same conditions.
 
 ### What is ProtO-RU?
 
-An existing open-source software O-RU. NeoRU uses it as the reference baseline for measurement.
+An existing open-source software O-RU. NeoRU's **reference baseline** on this site is NeoRU's own B0 measurement of that stack — not figures ProtO-RU published, and not NeoRU O-RU results.
 
 ## Scope
 
 ### Which DUs will NeoRU work with?
 
-Validation against a real DU is planned for Level 3. Interoperability will be stated only for DUs that have actually been tested.
+Only DUs that have been tested with NeoRU under named conditions. Level 3 work uses released DU images as black boxes with a null radio. No interoperability certificate is implied today.
 
-### Does NeoRU support ISAC?
+### Does NeoRU support massive MIMO or ISAC?
 
-The architecture RFC includes an integrated sensing and communication (ISAC) extension. ISAC development itself is later work.
+Larger antenna counts and integrated sensing appear in the architecture as **extensions and targets**. They are not published NeoRU product features on this site until measured and documented for users.
 
-### How is AI used in development?
+### Where is the deep engineering documentation?
 
-AI tools assist with implementation under human-approved gates, and a provenance record accompanies every change. See [engineering process](/NeoRUwebsite/docs/engineering/).
+Specifications, decision records and internal engineering tooling stay with the maintainers. These website docs stay limited to what a user of NeoRU needs.
 
 ## The project
 
@@ -55,4 +55,4 @@ NeoRU is developed in the CLIS Lab, Department of Electrical and Computer Engine
 
 ### How do I cite NeoRU?
 
-Publications will be listed on the [publications page](/NeoRUwebsite/publications/) as they appear.
+Use the entries on the [publications page](/NeoRUwebsite/publications/) once they are listed. Do not treat these docs as a paper.

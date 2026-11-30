@@ -1,0 +1,41 @@
+---
+title: Hardware and DUs
+description: Servers, radios and distributed units — what NeoRU targets, and what interoperability will mean.
+---
+
+<Lead>NeoRU is software first: a commodity server CPU is the primary path. Radios and DUs are named only as targets or as systems under test, never as certified partners, until a published validation says so.</Lead>
+
+## Compute host
+
+| Item | Status |
+| --- | --- |
+| General-purpose x86_64 server | **Primary target** — NeoRU is designed to run without a GPU or FPGA |
+| GPU or FPGA acceleration | **Optional targets** for heavy stages later; not required for the first measured path |
+| Dedicated OpenRU-class board | **Later direction**, not a product that exists as NeoRU today |
+
+Host tuning (core isolation, NUMA, timers) matters for real-time behaviour. Exact checklists belong with a release's operator guide, not with unpublished lab procedures.
+
+## Radios
+
+| Radio | Role |
+| --- | --- |
+| **Virtual radio** | Default for bit-exact correctness; no RF. A **planned** loopback test with a real DU (Level 3) will use this path |
+| **Null radio** | Level 3 path with a real DU and no RF; not a loopback |
+| **USRP N310** | Planned Level 4 conducted tests (2×2 first, then 4×4 on one unit). Bench access is controlled; not a general user requirement |
+| Multi-radio arrays / RFSoC | Roadmap for larger arrays; **targets**, not available NeoRU products |
+
+NeoRU does not require you to own a USRP to evaluate bit-exact stages once a software release and virtual-radio profile are published.
+
+## Distributed units (DUs)
+
+NeoRU is an **O-RU**. It is meant to speak O-RAN Open Fronthaul to a DU that implements split 7.2x.
+
+- **Interoperability is stated only after a DU is actually tested** with NeoRU under named conditions.
+- Validation plans use **released DU images as black boxes** (pinned by digest where applicable). NeoRU does not redistribute or re-implement those DUs.
+- First Level-3 null-radio runs exercise a real DU as a black box; acceptance is in progress. Until named pairings are published for users, treat any DU name as a **test peer**, not a certified product pairing.
+
+## What is not claimed
+
+- No O-RAN Alliance certification claim.
+- No guarantee that every open DU will work without a listed validation.
+- No consumer “plug and play” radio kit: NeoRU is research and infrastructure software.

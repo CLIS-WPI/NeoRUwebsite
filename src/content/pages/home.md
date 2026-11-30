@@ -10,20 +10,20 @@ Performance figures belong with the conditions that produced them. NeoRU will be
 
 ### Timing, made visible.
 
-A precise slot clock is at the centre of the timing core now in development. Every late wake-up is to be recorded, making real-time behaviour something to inspect.
+A precise slot clock is at the centre of the completed timing core. Every late wake-up is recorded, making real-time behaviour something to inspect.
 
 ### Concurrency, checked carefully.
 
-The configuration hand-off is the project’s one lock-free component. Its verification work uses GenMC under two memory models, with injected defects that the checks must catch.
+The configuration hand-off is the project’s one lock-free component. GenMC checked it under two memory models, with injected defects that the checks had to catch.
 
 ### A radio without the hardware.
 
-The deterministic virtual radio is complete. It provides a foundation for bit-exact testing without radio hardware; integrated real-time and real-DU testing remain ahead.
+The deterministic virtual radio is complete. It provides a foundation for bit-exact testing without radio hardware. First Level-3 null-radio runs with a real DU are done; acceptance is in progress. The real-time virtual radio and the signal chain are in progress.
 
 ### Know the platform first.
 
-The host platform profile is being built to check CPU isolation, NUMA locality, PCIe links and timers before startup. Predictable execution begins with an understood environment.
+The host platform profile checks CPU isolation, NUMA locality, PCIe links and timers before startup. Predictable execution begins with an understood environment.
 
 ### Engineering in the open.
 
-Specifications and tests come first. CI checks, human-approved gates and a provenance record govern AI-assisted development. The project is licensed under Apache 2.0; the code is not public yet.
+Specifications and tests come first. CI checks and human-approved gates govern development. The project is licensed under Apache 2.0; the implementation repository is private for now.

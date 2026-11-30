@@ -29,12 +29,12 @@ In split 7.2x the O-RU takes frequency-domain samples from the DU and turns them
 | **S-plane** | Synchronisation, so that DU and RU share time and frequency |
 | **M-plane** | Management: configuration, status and fault reporting |
 
-The C-, U- and S-planes are often grouped together as the CUS-plane. The [BFP codec](/NeoRUwebsite/docs/architecture/virtual-radio/) has been checked against the O-RAN CUS-plane specification.
+The C-, U- and S-planes are often grouped together as the CUS-plane. NeoRU's BFP codec has been checked against the O-RAN CUS-plane rules as a **component**; see [interfaces and limits](/NeoRUwebsite/docs/interfaces-and-limits/).
 
 ## Where NeoRU fits
 
 NeoRU is the O-RU in this picture, implemented in software on a commodity server. It is built to connect to existing open CU and DU software rather than to replace it.
 
 <Callout type="warn" title="Interfaces still in progress">
-  Fronthaul packet I/O is planned for Phase 2, and validation against a real DU is a later step. The exact interfaces NeoRU implements are defined in its interface specifications, which are pending public release. No interoperability claim is made yet.
+  End-to-end fronthaul with a real DU is a later validation step. Formal public interface documents are pending release. No interoperability claim is made yet. See [how NeoRU is verified](/NeoRUwebsite/docs/verification/).
 </Callout>

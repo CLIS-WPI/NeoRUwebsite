@@ -1,0 +1,43 @@
+---
+title: Interfaces and limits
+description: Fronthaul planes NeoRU implements, the first carrier profile, and limits that are still targets.
+---
+
+<Lead>NeoRU implements the radio-unit side of O-RAN split 7.2x. Interface details below are descriptive; formal public interface documents will link here when released.</Lead>
+
+## Fronthaul planes
+
+| Plane | Role for NeoRU |
+| --- | --- |
+| **U-plane** | Compressed I/Q (BFP) to and from the DU |
+| **C-plane** | Section descriptions that join with U-plane data on a slot clock |
+| **S-plane** | Time and frequency alignment with the DU |
+| **M-plane** | Management and configuration (part of the architecture; not a finished user-facing product surface on this site) |
+
+NeoRU does **not** implement a CU or DU. It does not replace F1 or the higher layers.
+
+## Compression
+
+Block floating point (BFP) is the fronthaul compression NeoRU uses on the U-plane. The codec component has been checked against the O-RAN CUS-plane rules and against captured DU traffic as a **component**. That does not by itself prove an end-to-end NeoRU cell.
+
+## First carrier limits (target)
+
+Until a NeoRU end-to-end measurement is published, treat the following as the **first design target**, not as a measured capacity:
+
+- **20 MHz**, **2×2**, **30 kHz** SCS, Category A
+- Commodity CPU path; GPU/FPGA optional later
+- Virtual radio for correctness; real radio only in controlled Level 4 sessions
+
+## Beyond the first carrier (targets)
+
+The architecture allows larger antenna counts and Category B (precoding in the O-RU) as **goals**:
+
+- 4×4 on virtual radio and, later, conducted N310 tests
+- 8×8 and 64×64 as data-path proofs on the virtual radio (Category A first)
+- Category B as the **end state** for large arrays on the fronthaul
+
+None of those are published NeoRU performance results on this site. Bandwidth and core-count planning figures in internal memos are calculated planning aids, not website metrics.
+
+## Timing windows
+
+An O-RU must receive downlink C/U-plane inside its T2a capabilities and transmit uplink inside Ta3. Exact capability values are configuration and M-plane concerns; users should expect them to be reported and enforced rather than silently ignored. Public numeric windows will ship with the interface documentation.

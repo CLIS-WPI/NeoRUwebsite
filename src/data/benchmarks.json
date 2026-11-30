@@ -1,11 +1,12 @@
 {
-  "label": "Baseline — reference implementation",
+  "label": "Baseline — NeoRU B0 measurement of ProtO-RU",
   "implementation": "ProtO-RU",
   "conditions": [
     { "label": "Channel bandwidth", "value": "20 MHz" },
     { "label": "MIMO", "value": "2×2" },
     { "label": "Subcarrier spacing", "value": "30 kHz" },
     { "label": "Traffic", "value": "Saturated test UE" },
+    { "label": "Radio path", "value": "Null radio (no RF)" },
     { "label": "CPU", "value": "AMD EPYC 9354" },
     { "label": "Core configuration", "value": "Isolated cores" }
   ],
@@ -15,15 +16,15 @@
       "label": "Median CPU use",
       "value": "3.38",
       "unit": "CPU cores",
-      "scope": "Reference O-RU"
+      "scope": "ProtO-RU O-RU (NeoRU B0)"
     },
     {
       "id": "package-power",
       "label": "Package power above idle",
       "value": "≈33.5",
       "unit": "W above idle",
-      "scope": "O-RU and DU together"
+      "scope": "O-RU and DU together (NeoRU B0)"
     }
   ],
-  "evidenceNote": "Public run record and full measurement report pending publication. Run identifiers, measurement date, duration and further method details have not been supplied for this website."
+  "evidenceNote": "NeoRU's own B0 measurement of the ProtO-RU reference stack under the conditions above. These figures are not ProtO-RU publications, and they are not NeoRU O-RU performance. A fuller public method note may follow; run identifiers are withheld from this site for now."
 }

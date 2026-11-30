@@ -1,18 +1,18 @@
 ---
 title: "Precision starts with structure."
-description: "A control process, a real-time data plane and an explicitly checked hand-off. The conceptual architecture below shows the work completed, the core now being built and the integration still ahead."
+description: "A control process, a real-time data plane and an explicitly checked hand-off. The conceptual architecture below shows Phase 1 complete, Phase 2 and Phase 3 in progress, and radio-bench validation still ahead."
 eyebrow: "Architecture"
 ---
 
 ## A deliberately small real-time core
 
-The architecture centres on a precise slot clock, an event ring, an executor and a core plan. These components are in progress. The timing core is designed to record every late wake-up; deterministic real-time behaviour remains a measurement goal, not a completed end-to-end result.
+The architecture centres on a precise slot clock, an event ring, an executor and a core plan. These Phase 1 components are complete. The timing core records every late wake-up; deterministic real-time behaviour of the full integrated unit remains a measurement goal.
 
-The host platform profile is also in progress. It checks CPU isolation, NUMA locality, PCIe links and timers before startup.
+The host platform profile checks CPU isolation, NUMA locality, PCIe links and timers before startup.
 
 ## A bounded concurrency claim
 
-The Rust control-process skeleton and configuration hand-off are in progress. The hand-off between the control process and the data plane is the one lock-free component being checked with GenMC under two memory models. Deliberately injected defects must be detected. This is a claim about that component, not a proof of the entire O-RU.
+The Rust control-process skeleton and configuration hand-off are complete as Phase 1 components. The hand-off between the control process and the data plane is the one lock-free component checked with GenMC under two memory models. Deliberately injected defects had to be detected. This is a claim about that component, not a proof of the entire O-RU.
 
 ## A radio without hardware
 
@@ -22,7 +22,7 @@ These completed components do not imply a complete, integrated radio system.
 
 ## What is still being integrated
 
-Phase 2 covers fronthaul packet I/O, the slot table, integration and the real-time virtual radio. Level 3 will connect NeoRU to a real DU using the virtual radio. Level 4 will move to the real radio bench for a comparison under the same conditions as the reference baseline.
+Phase 2 has built AF_XDP fronthaul and the slot table; the real-time virtual radio is in progress. First Level-3 null-radio runs are done; acceptance is in progress. Phase 3 (the signal chain) is in progress. Level 4 will move to the real radio bench for a comparison under the same conditions as the reference baseline.
 
 GPU and FPGA acceleration, integrated sensing and communication (ISAC), massive MIMO and a dedicated hardware board are later work.
 

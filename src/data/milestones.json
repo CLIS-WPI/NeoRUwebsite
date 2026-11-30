@@ -1,12 +1,13 @@
 {
-  "asOf": "2026-11-23",
+  "asOf": "2026-11-29",
   "stages": [
     { "group": "Foundation", "summary": "Specifications, tooling and the first verified building blocks. Each one is complete as a component." },
-    { "group": "Phase 1", "summary": "The real-time core: timing, execution and the checked hand-off between the control process and the data plane." },
-    { "group": "Phase 2", "summary": "Fronthaul packet I/O, and the integration of the core components into one running O-RU." },
-    { "group": "Level 3", "summary": "Validation against a real DU, with the virtual radio in place of radio hardware." },
+    { "group": "Phase 1", "summary": "The real-time core: timing, execution and the checked hand-off between the control process and the data plane. Complete." },
+    { "group": "Phase 2", "summary": "AF_XDP fronthaul and the slot table are built. The real-time virtual radio is in progress." },
+    { "group": "Phase 3", "summary": "The signal chain (low-PHY stages). In progress." },
+    { "group": "Level 3", "summary": "Validation against a real DU with a null radio (no RF). First Level-3 runs done; acceptance in progress. A loopback with the virtual radio and a real DU is planned." },
     { "group": "Level 4", "summary": "Measurement on the real radio bench, under the same conditions as the reference baseline." },
-    { "group": "Later", "summary": "Directions beyond the first measured end-to-end result. None of them is scheduled." }
+    { "group": "Later", "summary": "Directions beyond the first measured radio-bench result. None of them is scheduled." }
   ],
   "milestones": [
     {
@@ -25,17 +26,17 @@
     },
     {
       "id": "interface-specifications",
-      "title": "Seven interface specifications",
+      "title": "M1 · Interface specifications",
       "group": "Foundation",
       "status": "done",
-      "summary": "Interface contracts established before implementation; public documents are pending release."
+      "summary": "The M1 milestone: interface contracts established before implementation; public documents are pending release."
     },
     {
       "id": "reference-baseline",
       "title": "Reference measurement baseline",
       "group": "Foundation",
       "status": "done",
-      "summary": "Measurement method and first baseline for the existing reference O-RU."
+      "summary": "NeoRU's B0 measurement method and first baseline of the ProtO-RU reference stack."
     },
     {
       "id": "bfp-codec",
@@ -55,85 +56,92 @@
       "id": "event-ring",
       "title": "Event ring",
       "group": "Phase 1",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Core event-recording component."
     },
     {
       "id": "executor",
       "title": "Executor",
       "group": "Phase 1",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Execution component of the real-time core."
     },
     {
       "id": "core-plan",
       "title": "Core plan",
       "group": "Phase 1",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Core planning for the execution architecture."
     },
     {
       "id": "host-platform-profile",
       "title": "Host platform profile",
       "group": "Phase 1",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Pre-start checks for CPU isolation, NUMA locality, PCIe links and timers."
     },
     {
       "id": "timing-core",
       "title": "Timing core",
       "group": "Phase 1",
-      "status": "in_progress",
+      "status": "done",
       "summary": "A precise slot clock with a record of every late wake-up."
     },
     {
       "id": "rust-control-process",
       "title": "Rust control-process skeleton",
       "group": "Phase 1",
-      "status": "in_progress",
+      "status": "done",
       "summary": "The initial structure of the control process."
     },
     {
       "id": "configuration-handoff",
       "title": "Verified configuration hand-off",
       "group": "Phase 1",
-      "status": "in_progress",
+      "status": "done",
       "summary": "GenMC checking of the lock-free control-to-data-plane hand-off under two memory models, including injected defects."
     },
     {
       "id": "fronthaul-io",
-      "title": "Fronthaul packet I/O",
+      "title": "AF_XDP fronthaul I/O",
       "group": "Phase 2",
-      "status": "planned",
-      "summary": "Packet input and output for the split 7.2x fronthaul."
+      "status": "done",
+      "summary": "Packet input and output for the split 7.2x fronthaul on AF_XDP."
     },
     {
       "id": "slot-table",
       "title": "Slot table",
       "group": "Phase 2",
-      "status": "planned",
-      "summary": "The next stage of slot-oriented integration."
-    },
-    {
-      "id": "integration",
-      "title": "System integration",
-      "group": "Phase 2",
-      "status": "planned",
-      "summary": "Bring the core components together."
+      "status": "done",
+      "summary": "Slot-oriented scheduling table for the integrated data path."
     },
     {
       "id": "realtime-virtual-radio",
       "title": "Real-time virtual radio",
       "group": "Phase 2",
-      "status": "planned",
+      "status": "in_progress",
       "summary": "Extend the virtual-radio work into integrated real-time operation."
     },
     {
-      "id": "real-du-validation",
-      "title": "Real DU, virtual radio",
+      "id": "signal-chain",
+      "title": "Signal chain",
+      "group": "Phase 3",
+      "status": "in_progress",
+      "summary": "Low-PHY stages that form the downlink and uplink signal chain."
+    },
+    {
+      "id": "null-radio-l3",
+      "title": "Level-3 null-radio runs",
+      "group": "Level 3",
+      "status": "in_progress",
+      "summary": "First Level-3 runs done; acceptance in progress. End-to-end path with a real DU and a null radio (no RF). Not a loopback."
+    },
+    {
+      "id": "vradio-du-loopback",
+      "title": "Virtual-radio loopback with a real DU",
       "group": "Level 3",
       "status": "planned",
-      "summary": "Validate NeoRU against a real DU using the virtual radio."
+      "summary": "A planned loopback test with a real DU (Level 3) using the virtual radio. Not yet claimed."
     },
     {
       "id": "radio-bench-validation",

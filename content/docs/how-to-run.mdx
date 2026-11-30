@@ -1,0 +1,42 @@
+---
+title: How to run
+description: Profiles, the virtual radio, and what users can expect when NeoRU is released — without lab-only setup.
+---
+
+<Lead>NeoRU is not yet a public product release. This page describes the intended user path: which profile comes first, how the virtual radio is used, and what remains a target.</Lead>
+
+## Today
+
+You cannot download a packaged NeoRU release from these docs. Build and bring-up instructions for operators will be published with the code release. Until then, treat everything below as the **planned** user model, not a guarantee of a working public binary.
+
+## The first profile (target)
+
+The first end-to-end carrier NeoRU aims to run is:
+
+| Setting | Value | Note |
+| --- | --- | --- |
+| Channel bandwidth | 20 MHz | 51 PRBs at 30 kHz SCS |
+| MIMO | 2×2 | Category A (one stream per antenna port) |
+| Subcarrier spacing | 30 kHz | Slot duration 0.5 ms |
+| Compression | BFP, iq_width 9 | O-RAN CUS U-plane |
+
+That configuration is a **target** for the integrated radio unit. Individual software stages may already be exercised against goldens. A **planned** loopback test with a real DU (Level 3) will use the virtual radio; it is not yet claimed. That is not the same as a measured NeoRU radio-bench run.
+
+Larger antenna counts (4×4, 8×8, 64×64) and wider carriers are **roadmap targets**. They are not claimed as shipped NeoRU behaviour on this site.
+
+## Virtual radio and null radio
+
+NeoRU is built so most correctness work does **not** need RF hardware:
+
+- **Deterministic virtual radio** — a software stand-in for the radio. The same input yields the same output, bit for bit, so CI and developers can regress without a USRP. A **planned** loopback test with a real DU (Level 3) will use this path; it is not yet claimed.
+- **Null radio** — connect NeoRU to a DU over fronthaul with no RF and **no loopback**. This is a separate Level 3 software path (a real DU, a null radio).
+
+When a release ships, the user-facing docs will name the profile files and commands to start a virtual-radio or null-radio session. Those commands are not published here yet.
+
+## Real radio
+
+Running against a physical radio (for example a USRP N310) is a **Level 4** activity: conducted tests under controlled conditions, only with project approval for bench access. It is not part of a casual desktop install. See [hardware and DUs](/NeoRUwebsite/docs/hardware-and-dus/).
+
+## What these docs will not cover
+
+Lab host layout, development containers and internal engineering tooling stay with the maintainers. Users of NeoRU only need a released binary or source package, a profile, and (optionally) a DU or virtual radio.
