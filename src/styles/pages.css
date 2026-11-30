@@ -55,7 +55,7 @@
 .roadmap-introduction .prose p:first-child { margin-top: 0; }
 .roadmap-datestamp { white-space: nowrap; font-size: .875rem; color: var(--muted); margin: 0; line-height: 1.7; }
 .roadmap-datestamp time { display: block; font-weight: 550; color: var(--text); }
-.rs { --rs-canvas: var(--bg); --rs-dot: 126px; --rs-row: 102px; }
+.rs { --rs-canvas: var(--bg); --rs-dot: 146px; --rs-row: 112px; }
 .home-band-surface .rs { --rs-canvas: var(--surface); }
 .rs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .rs-track { position: relative; display: grid; grid-template-columns: repeat(var(--rs-n), minmax(0, 1fr)); }
@@ -64,15 +64,15 @@
 .rs-fill { width: calc(100% * var(--rs-c) / var(--rs-n)); background: var(--green); transform-origin: left center; }
 .rs.is-armed .rs-fill { transform: scaleX(0); }
 .rs.is-drawn .rs-fill { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-.rs-tab { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; padding: 10px 6px 4px; border: 0; border-radius: 14px; background: none; color: var(--muted); text-align: center; }
+.rs-tab { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; padding: 10px 4px 4px; border: 0; border-radius: 14px; background: none; color: var(--muted); text-align: center; }
 .rs-done { --rs-tone: var(--green); }
 .rs-in_progress { --rs-tone: var(--accent); }
 .rs-planned { --rs-tone: var(--muted); }
 .rs-dot { position: relative; display: grid; place-items: center; flex: none; width: var(--rs-dot); height: var(--rs-dot); border-radius: 50%; background: transparent; transition: transform .24s cubic-bezier(.22, 1, .36, 1), filter .24s ease; }
 .rs-dial { width: 100%; height: 100%; }
 .rs-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.rs-name { font-size: 1.02rem; font-weight: 570; letter-spacing: -.02em; color: var(--text); }
-.rs-meta { font-size: .82rem; line-height: 1.4; color: var(--muted); }
+.rs-name { font-size: 1.08rem; font-weight: 630; letter-spacing: -.022em; color: var(--text); }
+.rs-meta { font-size: .88rem; line-height: 1.4; color: var(--muted); }
 .rs-planned .rs-name { color: var(--muted); }
 .rs-tab:hover .rs-dot { transform: translateY(-3px) scale(1.04); }
 .rs-tab:focus-visible { outline-offset: 2px; }
@@ -187,7 +187,7 @@
   .roadmap-introduction { display: block; padding-bottom: 40px; }
   .roadmap-datestamp { margin-top: 24px; }
   .roadmap-datestamp time { display: inline; margin-left: 4px; }
-  .rs { --rs-dot: 88px; --rs-row: 100px; }
+  .rs { --rs-dot: 104px; --rs-row: 114px; }
   .rs-track { grid-template-columns: minmax(0, 1fr); }
   .rs-line, .rs-fill { top: calc(var(--rs-row) / 2); left: calc(var(--rs-dot) / 2 - 1px); width: 2px; }
   .rs-line { height: calc(var(--rs-row) * (var(--rs-n) - 1)); background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--muted) 42%, transparent) 0 6px, transparent 6px 12px); }

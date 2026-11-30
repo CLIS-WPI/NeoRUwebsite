@@ -17,15 +17,15 @@ export function renderDial({ done = 0, total = 24, inProgress = 0, uid = 'dial',
   const aria = label || `${done} of ${total} done (${pct}%)`;
 
   const C = 200;            // centre of the 400 × 400 view box
-  const R_DISC = 188;       // dial face
-  const R_OUT = 170;        // segment ring, outer edge
-  const R_IN = 145;         // segment ring, inner edge
-  const R_HUB = 64;         // raised centre button
+  const R_DISC = 190;       // dial face
+  const R_OUT = 172;        // segment ring, outer edge
+  const R_IN = 144;         // segment ring, inner edge
+  const R_HUB = 54;         // raised centre button
   const STEP = 360 / total;
-  const GAP = Math.min(2.2, STEP * 0.18);
+  const GAP = Math.min(2.4, STEP * 0.16);
 
   // Red → orange → yellow → green, sampled along the ring (as in the reference design).
-  const STOPS = ['#ee4a3f', '#f26b3d', '#f68c3e', '#f8ad42', '#f6cb45', '#e9da48', '#c9d544', '#a2c83d', '#84ba35'];
+  const STOPS = ['#ef4444', '#f97316', '#f59e0b', '#eab308', '#84cc16', '#22c55e', '#16a34a'];
   const mix = (a, b, t) => {
     const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
     const [x, y] = [p(a), p(b)];
@@ -53,48 +53,53 @@ export function renderDial({ done = 0, total = 24, inProgress = 0, uid = 'dial',
     const a1 = (i + 1) * STEP - GAP / 2;
     const d = sector(a0, a1, R_IN, R_OUT);
     const state = i < done ? 'done' : i < done + inProgress ? 'active' : 'empty';
-    const fill = state === 'empty' ? '#ececee' : colourAt(i);
-    return `<path class="nd-seg nd-${state}" style="--i:${i}" d="${d}" fill="${fill}"${state === 'active' ? ' fill-opacity=".3"' : ''}/>`;
+    const fill = state === 'empty' ? '#e5e7eb' : colourAt(i);
+    return `<path class="nd-seg nd-${state}" style="--i:${i}" d="${d}" fill="${fill}"${state === 'active' ? ' fill-opacity=".42"' : ''}/>`;
   }).join('');
   const shade = Array.from({ length: total }, (_, i) =>
     `<path d="${sector(i * STEP + GAP / 2, (i + 1) * STEP - GAP / 2, R_IN, R_OUT)}"/>`).join('');
 
   // Needle: a translucent glass blade from the hub to the end of the last completed segment.
   const needleAngle = done * STEP;
-  const [h1, h2] = [pt(R_HUB - 2, -1.2), pt(R_HUB - 2, 1.2)];
-  const [t1, t2] = [pt(R_OUT + 3, -2.6), pt(R_OUT + 3, 2.6)];
+  const [h1, h2] = [pt(R_HUB - 2, -1.3), pt(R_HUB - 2, 1.3)];
+  const [t1, t2] = [pt(R_OUT + 3, -2.8), pt(R_OUT + 3, 2.8)];
   const needle = `M${h1}L${t1}A${R_OUT + 3} ${R_OUT + 3} 0 0 1 ${t2}L${h2}Z`;
 
-  const countColour = done === 0 ? '#c4c4c8' : colourAt(Math.max(0, done - 1));
   const complete = done === total;
+  const countColour = done === 0 ? '#64748b' : complete ? '#15803d' : colourAt(Math.max(0, done - 1));
+  const pctColour = pct > 0 ? '#0f172a' : '#64748b';
+  const checkColour = complete ? '#16a34a' : inProgress > 0 ? '#475569' : '#94a3b8';
   const id = (s) => `${uid}-${s}`;
 
   return `<svg class="neoru-dial" viewBox="0 0 400 400" role="img" aria-label="${aria}" data-done="${done}" data-total="${total}" style="--needle:${needleAngle}deg">
 <title>${aria}</title>
 <defs>
-  <radialGradient id="${id('face')}" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f7f7f8"/><stop offset="1" stop-color="#eeeef0"/></radialGradient>
-  <linearGradient id="${id('rim')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdce0"/></linearGradient>
-  <radialGradient id="${id('shade')}" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${R_OUT}"><stop offset="${(R_IN / R_OUT).toFixed(3)}" stop-color="#000" stop-opacity=".05"/><stop offset="${((R_IN + 6) / R_OUT).toFixed(3)}" stop-color="#000" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></radialGradient>
-  <linearGradient id="${id('hub')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset="1" stop-color="#ececee"/></linearGradient>
-  <linearGradient id="${id('well')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ededef"/><stop offset="1" stop-color="#fafafa"/></linearGradient>
-  <linearGradient id="${id('blade')}" gradientUnits="userSpaceOnUse" x1="${C}" y1="${C}" x2="${pt(R_OUT, needleAngle)[0]}" y2="${pt(R_OUT, needleAngle)[1]}"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/></linearGradient>
-  <filter id="${id('drop')}" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1d1d1f" flood-opacity=".14"/><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#1d1d1f" flood-opacity=".1"/></filter>
-  <filter id="${id('lift')}" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1d1d1f" flood-opacity=".12"/></filter>
-  <filter id="${id('soft')}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#1d1d1f" flood-opacity=".12"/></filter>
+  <clipPath id="${id('clip')}"><circle cx="${C}" cy="${C}" r="${R_DISC - 3}"/></clipPath>
+  <radialGradient id="${id('face')}" cx="50%" cy="32%" r="68%"><stop offset="0" stop-color="#ffffff"/><stop offset=".68" stop-color="#f8fafc"/><stop offset="1" stop-color="#e8edf3"/></radialGradient>
+  <linearGradient id="${id('rim')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f1f5f9"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
+  <linearGradient id="${id('gloss')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".78"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="${id('shade')}" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${R_OUT}"><stop offset="${(R_IN / R_OUT).toFixed(3)}" stop-color="#0f172a" stop-opacity=".10"/><stop offset="${((R_IN + 7) / R_OUT).toFixed(3)}" stop-color="#0f172a" stop-opacity="0"/><stop offset=".9" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></radialGradient>
+  <linearGradient id="${id('hub')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+  <linearGradient id="${id('well')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <linearGradient id="${id('blade')}" gradientUnits="userSpaceOnUse" x1="${C}" y1="${C}" x2="${pt(R_OUT, needleAngle)[0]}" y2="${pt(R_OUT, needleAngle)[1]}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity=".68"/><stop offset="1" stop-color="#fff" stop-opacity=".46"/></linearGradient>
+  <filter id="${id('drop')}" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity=".18"/><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".12"/></filter>
+  <filter id="${id('lift')}" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity=".16"/></filter>
+  <filter id="${id('soft')}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity=".16"/></filter>
 </defs>
-<circle cx="${C}" cy="${C}" r="${R_DISC}" fill="url(#${id('face')})" filter="url(#${id('drop')})"/>
-<circle cx="${C}" cy="${C}" r="${R_DISC - 1}" fill="none" stroke="url(#${id('rim')})" stroke-width="2"/>
-<circle cx="${C}" cy="${C}" r="${R_OUT + 4}" fill="none" stroke="#000" stroke-opacity=".035" stroke-width="1"/>
+<circle cx="${C}" cy="${C}" r="${R_DISC}" fill="url(#${id('face')})" stroke="#cbd5e1" stroke-width="1.5" filter="url(#${id('drop')})"/>
+<circle cx="${C}" cy="${C}" r="${R_DISC - 2}" fill="none" stroke="url(#${id('rim')})" stroke-width="3.5"/>
+<circle cx="${C}" cy="${C}" r="${R_OUT + 4}" fill="none" stroke="#0f172a" stroke-opacity=".07" stroke-width="1.4"/>
 <g class="nd-ring">${segments}</g>
 <g fill="url(#${id('shade')})" pointer-events="none">${shade}</g>
-<g class="nd-needle"${done === 0 ? ' opacity="0"' : ''}><path d="${needle}" fill="url(#${id('blade')})" stroke="#000" stroke-opacity=".05" stroke-width=".6" filter="url(#${id('soft')})"/></g>
+<ellipse cx="${C}" cy="108" rx="152" ry="96" fill="url(#${id('gloss')})" clip-path="url(#${id('clip')})" pointer-events="none"/>
+<g class="nd-needle"${done === 0 ? ' opacity="0"' : ''}><path d="${needle}" fill="url(#${id('blade')})" stroke="#0f172a" stroke-opacity=".08" stroke-width=".8" filter="url(#${id('soft')})"/></g>
 <circle cx="${C}" cy="${C}" r="${R_HUB}" fill="url(#${id('hub')})" filter="url(#${id('lift')})"/>
-<circle cx="${C}" cy="${C}" r="${R_HUB - 9}" fill="url(#${id('well')})" stroke="#e2e2e5" stroke-width="1.5"/>
-<circle cx="${C}" cy="${C}" r="${R_HUB - 10.5}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1"/>
-<path d="M${C - 17} ${C + 1}l11 11 23-24" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.5)"/>
-<path class="nd-check" d="M${C - 17} ${C + 1}l11 11 23-24" fill="none" stroke="${complete ? colourAt(total - 1) : '#cfcfd3'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="${C}" y="${C - 92}" text-anchor="middle" font-size="31" font-weight="300" fill="#c2c2c6" letter-spacing="-.5">${pct}%</text>
-<text x="${C}" y="${C + 115}" text-anchor="middle" font-size="31" font-weight="400" letter-spacing="-.5"><tspan class="nd-count" fill="${countColour}">${done}</tspan><tspan fill="#c2c2c6">/${total}</tspan></text>
+<circle cx="${C}" cy="${C}" r="${R_HUB - 8}" fill="url(#${id('well')})" stroke="#cbd5e1" stroke-width="1.6"/>
+<circle cx="${C}" cy="${C}" r="${R_HUB - 9.5}" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="1.2"/>
+<path d="M${C - 15} ${C + 1}l10 10 20-21" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.8)"/>
+<path class="nd-check" d="M${C - 15} ${C + 1}l10 10 20-21" fill="none" stroke="${checkColour}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="${C}" y="114" text-anchor="middle" font-size="46" font-weight="700" fill="${pctColour}" letter-spacing="-1.2">${pct}%</text>
+<text x="${C}" y="316" text-anchor="middle" font-size="44" font-weight="700" letter-spacing="-1"><tspan class="nd-count" fill="${countColour}">${done}</tspan><tspan fill="#64748b" font-weight="600">/${total}</tspan></text>
 </svg>`;
 }
 
