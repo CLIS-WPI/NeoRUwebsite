@@ -32,9 +32,24 @@ The main menu includes **Architecture, Benchmarks, Roadmap, Docs, and Team**. Ho
 
 Only NeoRU's B0 measurement of ProtO-RU is published as the reference baseline. NeoRU has not yet been measured end to end as an O-RU. The preliminary event-ring result is intentionally absent from the rendered website. Goals and planned capabilities must not be rewritten as achieved results.
 
-## Publish when ready
+## Publish to Cloudflare Pages
 
-Publication is manual. Committing or pushing this source does **not** deploy it.
+Connect `CLIS-WPI/NeoRUwebsite` using the Cloudflare Git integration:
+
+- Project name: `neoruwebsite` (production URL: `https://neoruwebsite.pages.dev`).
+- Production branch: `main`.
+- Framework preset: None; build command: `npm run verify`; output directory: `dist`.
+- Environment variable: `NODE_VERSION=24`.
+
+Cloudflare sets `CF_PAGES=1`; this selects the domain root as the base path. Each push to `main` builds, verifies, and deploys the site. Other branches receive preview deployments. Verification failures stop publication.
+
+To verify the Cloudflare output locally, run `CF_PAGES=1 npm run verify`. Plain `npm run verify` still validates the GitHub Pages build. Both hosts generate their own canonical URLs, sitemap, robots.txt, and AI discovery links.
+
+After adding a custom domain in Cloudflare, set `SITE_URL=https://your-domain.example` for the production environment and redeploy. Domain registration is not required for the initial deployment.
+
+## Publish to GitHub Pages
+
+GitHub Pages publication remains manual. Committing or pushing does **not** deploy to GitHub Pages.
 
 1. In the GitHub repository, open **Settings → Pages** and choose **GitHub Actions** as the source.
 2. Review the placeholder register, content, and local production preview.
@@ -43,7 +58,7 @@ Publication is manual. Committing or pushing this source does **not** deploy it.
 
 The configured destination is `https://clis-wpi.github.io/NeoRUwebsite/`. This is a deployment target, not a claim that publication has already happened. Pushes to `main` and pull requests run the separate check workflow without publication.
 
-For a different repository or a custom domain, update `site` and `base` in `astro.config.mjs`, the sitemap address in `public/robots.txt`, and the deployment expectations in the integrity tests. All page links use the shared base-path helper. Configure the domain in GitHub Pages before publishing.
+For a different repository or a custom domain, update the deployment settings in `scripts/deployment.mjs`. Sitemap and robots.txt URLs are generated from these settings. All page links use the shared base-path helper. Configure the domain in GitHub Pages before publishing.
 
 ## Verification
 
