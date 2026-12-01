@@ -1,10 +1,12 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import fumadocs from '@fumadocs/astro';
+import { site, base } from './scripts/deployment.mjs';
+import remarkSiteLinks from './scripts/remark-site-links.mjs';
 
 export default defineConfig({
-  site: 'https://clis-wpi.github.io',
-  base: '/NeoRUwebsite',
+  site,
+  base,
   output: 'static',
   trailingSlash: 'always',
   compressHTML: true,
@@ -19,6 +21,7 @@ export default defineConfig({
   integrations: [
     fumadocs({
       components: './src/components/mdx.tsx',
+      mdastPlugins: [remarkSiteLinks],
       includeProcessedMarkdown: true,
     }),
   ],
