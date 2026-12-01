@@ -5,8 +5,7 @@ import { resolve, join, relative, sep } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
-const origin = 'https://clis-wpi.github.io';
-const base = '/NeoRUwebsite/';
+import { site as origin, base } from '../scripts/deployment.mjs';
 const pages = ['', 'benchmarks', 'roadmap', 'docs', 'how-we-build', 'team', 'publications'];
 const pageFile = (route) => join(dist, route, 'index.html');
 const read = (path) => readFileSync(path, 'utf8');
@@ -181,7 +180,7 @@ test('the sitemap covers every public content and docs page and excludes the 404
     'docs/glossary',
   ];
   assert.deepEqual(locations.sort(), expectedRoutes.map((route) => `${origin}${base}${route ? `${route}/` : ''}`).sort());
-  assert.match(read(join(dist, 'robots.txt')), /Sitemap: https:\/\/clis-wpi\.github\.io\/NeoRUwebsite\/sitemap\.xml/);
+  assert.ok(read(join(dist, 'robots.txt')).includes(`Sitemap: ${origin}${base}sitemap.xml`));
 });
 
 test('AI agent discovery files (llms.txt, llms-full.txt) and JSON-LD SEO schema are auto-generated', () => {
@@ -189,14 +188,14 @@ test('AI agent discovery files (llms.txt, llms-full.txt) and JSON-LD SEO schema 
   const llmsFull = read(join(dist, 'llms-full.txt'));
   assert.match(llms, /# NeoRU/);
   assert.match(llms, /llms-full\.txt/);
-  assert.match(llms, /\/NeoRUwebsite\/docs\//);
+  assert.ok(llms.includes(`${origin}${base}docs/`));
   assert.match(llmsFull, /## Docs: NeoRU Documentation/);
   assert.match(llmsFull, /Milad Natanzi/);
 
   const homeHtml = read(pageFile(''));
   const docsHtml = read(pageFile('docs'));
   assert.match(homeHtml, /application\/ld\+json/);
-  assert.match(homeHtml, /rel="alternate"\s+type="text\/plain"\s+href="\/NeoRUwebsite\/llms\.txt"/);
+  assert.ok(homeHtml.includes(`rel="alternate" type="text/plain" href="${base}llms.txt"`));
   assert.match(docsHtml, /application\/ld\+json/);
   assert.match(docsHtml, /"TechArticle"/);
 });
