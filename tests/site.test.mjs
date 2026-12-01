@@ -143,7 +143,7 @@ test('the site loads no external page resources or tracking code', () => {
     const body = read(file);
     assert.doesNotMatch(body, /google-analytics|googletagmanager|connect\.facebook\.net|plausible\.io|hotjar|clarity\.ms|sendBeacon\s*\(/i, relative(dist, file));
     if (file.endsWith('.html')) {
-      const approvedExternal = new Set(['https://github.com/CLIS-WPI/NeoRUwebsite', 'https://users.wpi.edu/~btang1']);
+      const approvedExternal = new Set(['https://github.com/CLIS-WPI/NeoRUwebsite', 'https://users.wpi.edu/~btang1', 'https://www.linkedin.com/company/neoru']);
       for (const [tag] of body.matchAll(/<a\b[^>]*>/gi)) {
         const ref = attributes(tag).href;
         if (ref && /^(?:https?:)?\/\//i.test(ref)) {
