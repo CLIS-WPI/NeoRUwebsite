@@ -75,7 +75,7 @@ export const GET: APIRoute = async ({ site }) => {
       `URL: ${fullUrl(slugPath)}`,
       ...(doc.data.description ? ['', doc.data.description] : []),
       '',
-      processed.trim(),
+      processed.trim().replaceAll('](/NeoRUwebsite/', `](${import.meta.env.BASE_URL}`),
       '',
       '---',
       '',
