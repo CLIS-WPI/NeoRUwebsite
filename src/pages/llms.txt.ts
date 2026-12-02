@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
     ['Roadmap', 'roadmap', pageMap.get('roadmap')?.data.description ?? 'Development milestones'],
     ['How we build', 'how-we-build', pageMap.get('how-we-build')?.data.description ?? 'Engineering process'],
     ['Publications', 'publications', pageMap.get('publications')?.data.description ?? 'Publications record'],
-    ['About', 'team', pageMap.get('team')?.data.description ?? 'Team and affiliation'],
+    ['Team', 'team', pageMap.get('team')?.data.description ?? 'Team and affiliation'],
   ];
 
   const docPages = source.getPages();

@@ -4,12 +4,12 @@ import Layout from '../layouts/Layout.astro';
 const page = await getEntry('pages', 'team');
 if (!page) throw new Error('Team content is missing.');
 ---
-<Layout title="About" description={page.data.description}>
+<Layout title="Team" description={page.data.description}>
   <section class="about-flagship about-page-standalone" aria-labelledby="team-page-title">
     <div class="container about-shell">
       <header class="about-header">
         <p class="eyebrow">People</p>
-        <h1 id="team-page-title">About</h1>
+        <h1 id="team-page-title">Team</h1>
         <p class="about-lead">Open-source radio systems research at CLIS Lab, Worcester Polytechnic Institute, Massachusetts, U.S.A.</p>
       </header>
       <div class="about-cards">

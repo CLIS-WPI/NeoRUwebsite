@@ -13,7 +13,7 @@ const nav = [
   ['Roadmap', 'roadmap'],
   ['Docs', 'docs'],
   ['Paper', 'papers'],
-  ['About', 'about'],
+  ['Team', 'team'],
 ];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const homeUrl = url();
@@ -106,7 +106,7 @@ const jsonLd = {
           <a href={sectionHref('roadmap')}>Roadmap</a>
           <a href={url('docs')}>Docs</a>
           <a href={sectionHref('papers')}>Paper</a>
-          <a href={sectionHref('about')}>About</a>
+          <a href={sectionHref('team')}>Team</a>
           <a href={url('license')}>License</a>
           <a href="https://github.com/CLIS-WPI/NeoRUwebsite/">GitHub</a>
           <a href="https://www.linkedin.com/company/neoru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -127,7 +127,7 @@ const jsonLd = {
         });
       });
 
-      const sections = ['home', 'benchmarks', 'roadmap', 'docs', 'papers', 'about']
+      const sections = ['home', 'benchmarks', 'roadmap', 'docs', 'papers', 'team']
         .map((id) => document.getElementById(id))
         .filter((el): el is HTMLElement => el !== null);
       if (sections.length > 0) {
