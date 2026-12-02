@@ -12,4 +12,4 @@ NeoRU succeeds the lab’s earlier OpenRU work, which demonstrated a working ope
 
 **Contact details pending publication.** A public project email address and approved profile links will be added when provided.
 
-NeoRU is licensed under Apache 2.0. The code repository is not public yet; no source download is currently linked from this site.
+The code repository is not public yet; no source download is currently linked from this site.

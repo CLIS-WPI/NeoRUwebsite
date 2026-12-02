@@ -104,7 +104,7 @@ export function EcosystemCards({
           </div>
 
           <ul className="oran-neoru-list">
-            <li>Open source (Apache 2.0)</li>
+            <li>Open-source software O-RU</li>
             <li>Built for O-RAN 7.2x fronthaul (in development)</li>
             <li>Runs on commodity servers; GPU and FPGA acceleration planned</li>
             <li>Measured, not claimed</li>

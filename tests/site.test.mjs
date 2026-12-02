@@ -6,7 +6,7 @@ import { resolve, join, relative, sep } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 import { site as origin, base } from '../scripts/deployment.mjs';
-const pages = ['', 'benchmarks', 'roadmap', 'docs', 'how-we-build', 'team', 'publications'];
+const pages = ['', 'benchmarks', 'roadmap', 'docs', 'how-we-build', 'team', 'publications', 'license'];
 const pageFile = (route) => join(dist, route, 'index.html');
 const read = (path) => readFileSync(path, 'utf8');
 const data = (name) => JSON.parse(read(join(root, 'src', 'data', `${name}.json`)));

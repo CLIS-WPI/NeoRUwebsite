@@ -26,4 +26,4 @@ The host platform profile checks CPU isolation, NUMA locality, PCIe links and ti
 
 ### Engineering in the open.
 
-Specifications and tests come first. CI checks and human-approved gates govern development. The project is licensed under Apache 2.0; the implementation repository is private for now.
+Specifications and tests come first. CI checks and human-approved gates govern development. The implementation repository is private for now.

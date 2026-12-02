@@ -68,4 +68,4 @@ Manual release review should also cover keyboard navigation, both themes, reduce
 
 ## Attribution
 
-NeoRU is described by the project as Apache 2.0 software. This website makes no additional licensing claim about materials not supplied by the project. O-RAN is a trademark of the O-RAN Alliance and is used descriptively. No O-RAN or WPI logo is included.
+NeoRU will be released as open-source software; licensing details will be announced with the first public release. This website makes no additional licensing claim about materials not supplied by the project. O-RAN is a trademark of the O-RAN Alliance and is used descriptively. No O-RAN or WPI logo is included.

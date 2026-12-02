@@ -26,10 +26,10 @@ export const GET: APIRoute = async ({ site }) => {
   const lines: string[] = [
     '# NeoRU — Open-Source Software O-RU (O-RAN Split 7.2x)',
     '',
-    '> NeoRU is an open-source, software-defined Open Radio Unit (O-RU) for O-RAN 7.2x fronthaul, developed in the CLIS Lab (Department of Electrical and Computer Engineering, Worcester Polytechnic Institute) and founded by Milad Natanzi. Licensed under Apache 2.0. Status snapshot: ' + roadmap.asOf + '.',
+    '> NeoRU is an open-source, software-defined Open Radio Unit (O-RU) for O-RAN 7.2x fronthaul, developed in the CLIS Lab (Department of Electrical and Computer Engineering, Worcester Polytechnic Institute) and founded by Milad Natanzi. Status snapshot: ' + roadmap.asOf + '.',
     '',
     '## Key Facts',
-    '- License: Apache 2.0 (implementation repository private for now)',
+    '- License: NeoRU will be released as open-source software; licensing details will be announced with the first public release (implementation repository private for now)',
     '- Website repository: https://github.com/CLIS-WPI/NeoRUwebsite/',
     '- Target: One 20 MHz, 2x2 carrier on approximately one CPU core (engineering target; end-to-end measurement is still ahead)',
     '- Full AI-readable corpus: ' + new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/llms-full.txt`, origin).href,
