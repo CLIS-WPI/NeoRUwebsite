@@ -4,6 +4,7 @@ import { url } from '../lib/site';
 import { source } from '../lib/source';
 import roadmap from '../data/milestones.json';
 import baseline from '../data/benchmarks.json';
+import papersData from '../data/papers.json';
 
 export const prerender = true;
 
@@ -63,6 +64,13 @@ export const GET: APIRoute = async ({ site }) => {
   sections.push(`## Roadmap Milestones (as of ${roadmap.asOf})`, '');
   for (const m of roadmap.milestones) {
     sections.push(`- [${m.status}] (${m.group}) **${m.title}**: ${m.summary}`);
+  }
+  sections.push('', '---', '');
+
+  // 4. Publications
+  sections.push(`## Publications (as of ${papersData.asOf})`, '');
+  for (const p of papersData.papers) {
+    sections.push(`- [${p.statusLabel}] **${p.title}** — ${p.authors.join(', ')} (${p.venue}, ${p.year}). ${p.tldr}`);
   }
   sections.push('', '---', '');
 

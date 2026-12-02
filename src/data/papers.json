@@ -1,0 +1,18 @@
+{
+  "asOf": "2026-12-02",
+  "papers": [
+    {
+      "id": "neoru-system-paper",
+      "featured": true,
+      "status": "forthcoming",
+      "statusLabel": "Forthcoming · Preprint",
+      "venue": "CLIS Lab · Worcester Polytechnic Institute",
+      "year": "2026",
+      "title": "NeoRU: A Deterministic, Software-Defined Open Radio Unit for O-RAN Split 7.2x",
+      "authors": ["Milad Natanzi", "Bo Tang"],
+      "tldr": "System architecture, real-time execution model, and repeatable O-RAN Split 7.2x measurement methodology for an open, software-defined radio unit.",
+      "links": {},
+      "bibtex": ""
+    }
+  ]
+}

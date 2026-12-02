@@ -9,6 +9,7 @@ import oruClosedImg from '../assets/oru-closed.png';
 import oruOpenImg from '../assets/oru-open.png';
 import Layout from '../layouts/Layout.astro';
 import RoadmapStepper from '../components/RoadmapStepper.astro';
+import PapersList from '../components/PapersList.astro';
 import { OranHeroSection } from '../components/oran-hero/OranHeroSection';
 import { BlackBoxSection } from '../components/black-box/BlackBoxSection';
 import { url } from '../lib/site';
@@ -113,6 +114,17 @@ const docCards = [
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  {/* Section: Paper / Publications */}
+  <section id="papers" class="home-anchor-section home-band-surface papers-section" aria-labelledby="sec-papers-title">
+    <div class="container papers-shell">
+      <div class="papers-head">
+        <p class="eyebrow">Research</p>
+        <h2 id="sec-papers-title">Publications</h2>
+      </div>
+      <PapersList headingLevel={3} />
     </div>
   </section>
 

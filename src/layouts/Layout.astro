@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import miniLogo from '../assets/neoru-owl-cropped.png';
+import papersData from '../data/papers.json';
 import { url } from '../lib/site';
 import '../styles/global.css';
 import '../styles/pages.css';
@@ -11,6 +12,7 @@ const nav = [
   ['Benchmarks', 'benchmarks'],
   ['Roadmap', 'roadmap'],
   ['Docs', 'docs'],
+  ['Paper', 'papers'],
   ['About', 'about'],
 ];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -18,6 +20,16 @@ const homeUrl = url();
 const sectionHref = (id: string) => `${homeUrl}#${id}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${base}/favicon-192x192.png`, Astro.site).href;
+const publishedPaperNodes = papersData.papers
+  .filter((p) => p.status === 'published' || p.status === 'preprint')
+  .map((p) => ({
+    '@type': 'ScholarlyArticle',
+    headline: p.title,
+    author: p.authors.map((name) => ({ '@type': 'Person', name })),
+    datePublished: p.year,
+    description: p.tldr,
+    ...(p.links && 'arxiv' in p.links && p.links.arxiv ? { url: p.links.arxiv } : {}),
+  }));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -42,6 +54,7 @@ const jsonLd = {
       },
       url: canonical.href,
     },
+    ...publishedPaperNodes,
   ],
 };
 ---
@@ -74,10 +87,10 @@ const jsonLd = {
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={homeUrl} aria-label="NeoRU home"><span class="brand-icon"><Image src={miniLogo} width={260} format="webp" alt="" /></span><span class="brand-copy"><span>Neo<span class="brand-weight">RU</span></span><small>Intelligent Radio Systems</small></span></a>
-        <nav class="desktop-nav" aria-label="Main navigation">{nav.slice(0, -1).map(([label,id])=><a href={sectionHref(id)} data-section={id}>{label}</a>)}<span class="nav-paper" aria-disabled="true">Paper</span>{nav.slice(-1).map(([label,id])=><a href={sectionHref(id)} data-section={id}>{label}</a>)}</nav>
+        <nav class="desktop-nav" aria-label="Main navigation">{nav.map(([label,id])=><a href={sectionHref(id)} data-section={id}>{label}</a>)}</nav>
         <div class="header-actions">
           <a class="github-link" href="https://github.com/CLIS-WPI/NeoRUwebsite/" aria-label="Website repository on GitHub" title="NeoRU website repository">GitHub</a>
-          <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Mobile navigation">{nav.slice(0, -1).map(([label,id])=><a href={sectionHref(id)} data-section={id}>{label}</a>)}<span class="nav-paper" aria-disabled="true">Paper</span>{nav.slice(-1).map(([label,id])=><a href={sectionHref(id)} data-section={id}>{label}</a>)}<a href="https://github.com/CLIS-WPI/NeoRUwebsite/" aria-label="Website repository on GitHub">GitHub</a></nav></details>
+          <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Mobile navigation">{nav.map(([label,id])=><a href={sectionHref(id)} data-section={id}>{label}</a>)}<a href="https://github.com/CLIS-WPI/NeoRUwebsite/" aria-label="Website repository on GitHub">GitHub</a></nav></details>
         </div>
       </div>
     </header>
@@ -93,6 +106,7 @@ const jsonLd = {
           <a href={sectionHref('benchmarks')}>Benchmarks</a>
           <a href={sectionHref('roadmap')}>Roadmap</a>
           <a href={url('docs')}>Docs</a>
+          <a href={sectionHref('papers')}>Paper</a>
           <a href={sectionHref('about')}>About</a>
           <a href="https://github.com/CLIS-WPI/NeoRUwebsite/">GitHub</a>
           <a href="https://www.linkedin.com/company/neoru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -113,7 +127,7 @@ const jsonLd = {
         });
       });
 
-      const sections = ['home', 'benchmarks', 'roadmap', 'docs', 'about']
+      const sections = ['home', 'benchmarks', 'roadmap', 'docs', 'papers', 'about']
         .map((id) => document.getElementById(id))
         .filter((el): el is HTMLElement => el !== null);
       if (sections.length > 0) {

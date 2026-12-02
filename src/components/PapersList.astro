@@ -1,0 +1,156 @@
+---
+import papersData from '../data/papers.json';
+
+interface PaperLinks {
+  pdf?: string;
+  arxiv?: string;
+  code?: string;
+  slides?: string;
+}
+
+interface PaperEntry {
+  id: string;
+  featured?: boolean;
+  status: 'published' | 'preprint' | 'forthcoming';
+  statusLabel: string;
+  venue: string;
+  year: string;
+  title: string;
+  authors: string[];
+  tldr: string;
+  links?: PaperLinks;
+  bibtex?: string;
+}
+
+interface Props {
+  headingLevel?: 2 | 3;
+}
+
+const { headingLevel = 3 } = Astro.props;
+const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
+const papers = papersData.papers as PaperEntry[];
+const featured = papers.filter((p) => p.featured);
+const rest = papers.filter((p) => !p.featured);
+
+const linkMeta: Array<[keyof PaperLinks, string]> = [
+  ['pdf', 'PDF'],
+  ['arxiv', 'arXiv'],
+  ['code', 'Artifact / Code'],
+  ['slides', 'Slides'],
+];
+---
+
+<div class="papers-list">
+  {featured.map((paper) => {
+    const activeLinks = linkMeta.filter(([key]) => Boolean(paper.links?.[key]));
+    const hasBibtex = Boolean(paper.bibtex?.trim());
+    return (
+      <article class="paper-card paper-card-featured">
+        <div class="paper-meta-row">
+          <span class={`paper-pill paper-pill-${paper.status}`}>
+            <span class="paper-pill-dot" aria-hidden="true"></span>
+            {paper.statusLabel}
+          </span>
+          <span class="paper-venue">{paper.venue}</span>
+        </div>
+
+        <HeadingTag class="paper-title">{paper.title}</HeadingTag>
+        <p class="paper-authors">{paper.authors.join(', ')}</p>
+        <p class="paper-tldr">{paper.tldr}</p>
+
+        {(activeLinks.length > 0 || hasBibtex) && (
+          <div class="paper-actions">
+            {activeLinks.map(([key, label]) => (
+              <a
+                class="paper-action-btn"
+                href={paper.links?.[key]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {label}
+              </a>
+            ))}
+            {hasBibtex && (
+              <button
+                type="button"
+                class="paper-action-btn paper-bibtex-btn"
+                data-bibtex={paper.bibtex}
+              >
+                Copy BibTeX
+              </button>
+            )}
+          </div>
+        )}
+      </article>
+    );
+  })}
+
+  {rest.length > 0 && (
+    <div class="papers-archive">
+      {rest.map((paper) => {
+        const activeLinks = linkMeta.filter(([key]) => Boolean(paper.links?.[key]));
+        const hasBibtex = Boolean(paper.bibtex?.trim());
+        return (
+          <article class="paper-row">
+            <div class="paper-row-main">
+              <div class="paper-meta-row">
+                <span class={`paper-pill paper-pill-${paper.status}`}>
+                  <span class="paper-pill-dot" aria-hidden="true"></span>
+                  {paper.statusLabel}
+                </span>
+                <span class="paper-venue">{paper.venue} · {paper.year}</span>
+              </div>
+              <HeadingTag class="paper-row-title">{paper.title}</HeadingTag>
+              <p class="paper-authors">{paper.authors.join(', ')}</p>
+              <p class="paper-tldr">{paper.tldr}</p>
+            </div>
+            {(activeLinks.length > 0 || hasBibtex) && (
+              <div class="paper-actions">
+                {activeLinks.map(([key, label]) => (
+                  <a
+                    class="paper-action-btn"
+                    href={paper.links?.[key]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {label}
+                  </a>
+                ))}
+                {hasBibtex && (
+                  <button
+                    type="button"
+                    class="paper-action-btn paper-bibtex-btn"
+                    data-bibtex={paper.bibtex}
+                  >
+                    Copy BibTeX
+                  </button>
+                )}
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.paper-bibtex-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const bib = btn.dataset.bibtex;
+      if (!bib) return;
+      try {
+        await navigator.clipboard.writeText(bib);
+        const original = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('is-copied');
+        window.setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      } catch {
+        // Fallback: no-op if clipboard is unavailable
+      }
+    });
+  });
+</script>
