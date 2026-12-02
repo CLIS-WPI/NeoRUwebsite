@@ -18,5 +18,12 @@ export function baseOptions(): BaseLayoutProps {
       url: url('docs'),
     },
     githubUrl: 'https://github.com/CLIS-WPI/NeoRUwebsite/',
+    links: [
+      {
+        text: 'Discussions',
+        url: 'https://github.com/CLIS-WPI/NeoRU/discussions',
+        external: true,
+      },
+    ],
   };
 }
