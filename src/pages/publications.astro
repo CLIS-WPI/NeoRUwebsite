@@ -1,16 +1,21 @@
 ---
 import { getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import PageHeading from '../components/PageHeading.astro';
 import PapersList from '../components/PapersList.astro';
 import { url } from '../lib/site';
 const page = await getEntry('pages', 'publications');
 if (!page) throw new Error('Publications content is missing.');
 ---
-<Layout title={page.data.title} description={page.data.description}>
-  <PageHeading {...page.data} />
-  <section class="container publications-content" aria-label="Publication record">
-    <PapersList headingLevel={2} />
-    <a class="text-link" href={url('docs')}>Read the technical documentation</a>
+<Layout title="Publications" description={page.data.description}>
+  <section class="publications-page" aria-labelledby="publications-page-title">
+    <div class="container publications-shell">
+      <header class="publications-header">
+        <p class="eyebrow">Research</p>
+        <h1 id="publications-page-title">Publications</h1>
+        <p class="publications-lead">Technical papers and preprints from the NeoRU project.</p>
+      </header>
+      <PapersList headingLevel={2} />
+      <a class="text-link publications-doc-link" href={url('docs')}>Read the technical documentation →</a>
+    </div>
   </section>
 </Layout>
