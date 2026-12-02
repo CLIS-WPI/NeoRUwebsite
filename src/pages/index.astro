@@ -1,5 +1,5 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import neoRuOwlLogo from '../assets/neoru-owl-cropped.png';
 import wpiLogo from '../assets/wpi-logo.png';
@@ -19,8 +19,6 @@ const homePage = await getEntry('pages', 'home');
 if (!homePage) {
   throw new Error('Required home page content is missing.');
 }
-
-const { Content: HomeContent } = await render(homePage);
 
 const neoRuMark = await getImage({ src: neoRuOwlLogo, width: 320, format: 'webp' });
 const ocuNodeWebp = await getImage({ src: ocuNodeImg, width: 720, format: 'webp' });
@@ -67,17 +65,6 @@ const docCards = [
     closedImageSrc={oruClosedWebp.src}
     openImageSrc={oruOpenWebp.src}
   />
-
-  <section class="section container">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">The engineering approach</p>
-        <h2>Six commitments.<br />One coherent design.</h2>
-      </div>
-      <p>Precision is more than a performance figure. It is how a system is specified, tested and understood.</p>
-    </div>
-    <div class="principles"><HomeContent /></div>
-  </section>
 
   {/* Section: Benchmarks (intentionally left as clean background band for now) */}
   <section id="benchmarks" class="home-anchor-section home-benchmarks-empty" aria-label="Benchmarks"></section>
