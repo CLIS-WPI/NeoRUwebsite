@@ -9,11 +9,8 @@ import oruNodeImg from '../assets/oru-node.png';
 import oruClosedImg from '../assets/oru-closed.png';
 import oruOpenImg from '../assets/oru-open.png';
 import Layout from '../layouts/Layout.astro';
-import RoadmapStepper from '../components/RoadmapStepper.astro';
-import PapersList from '../components/PapersList.astro';
 import { OranHeroSection } from '../components/oran-hero/OranHeroSection';
 import { BlackBoxSection } from '../components/black-box/BlackBoxSection';
-import { url } from '../lib/site';
 
 const homePage = await getEntry('pages', 'home');
 if (!homePage) {
@@ -26,27 +23,6 @@ const oduNodeWebp = await getImage({ src: oduNodeImg, width: 760, format: 'webp'
 const oruNodeWebp = await getImage({ src: oruNodeImg, width: 760, format: 'webp' });
 const oruClosedWebp = await getImage({ src: oruClosedImg, width: 1000, format: 'webp' });
 const oruOpenWebp = await getImage({ src: oruOpenImg, width: 1000, format: 'webp' });
-
-const docCards = [
-  {
-    tag: 'Start here',
-    title: 'Getting Started',
-    description: 'What NeoRU is today, status labels, and how these user docs are organised.',
-    href: url('docs/getting-started'),
-  },
-  {
-    tag: 'Using NeoRU',
-    title: 'How to run',
-    description: 'Profiles, the virtual radio, and what is not a public release yet.',
-    href: url('docs/how-to-run'),
-  },
-  {
-    tag: 'Evidence',
-    title: 'Results & verification',
-    description: 'Reference baseline with conditions, and how NeoRU is checked before claims.',
-    href: url('docs/results'),
-  },
-];
 ---
 
 <Layout title="A software radio unit. Built to be measured." description={homePage.data.description}>
@@ -65,83 +41,6 @@ const docCards = [
     closedImageSrc={oruClosedWebp.src}
     openImageSrc={oruOpenWebp.src}
   />
-
-  {/* Section: Benchmarks (intentionally left as clean background band for now) */}
-  <section id="benchmarks" class="home-anchor-section home-benchmarks-empty" aria-label="Benchmarks"></section>
-
-  {/* Section: Roadmap */}
-  <section id="roadmap" class="home-anchor-section home-band-surface" aria-labelledby="sec-road-title">
-    <div class="container">
-      <div class="home-section-head">
-        <h2 id="sec-road-title">Roadmap</h2>
-      </div>
-      <RoadmapStepper headingLevel={3} idPrefix="home-roadmap" />
-    </div>
-  </section>
-
-  {/* Section: Docs (Entry Gateway into Fumadocs) */}
-  <section id="docs" class="home-anchor-section" aria-labelledby="sec-docs-title">
-    <div class="container">
-      <div class="home-docs-header">
-        <div>
-          <p class="eyebrow">Documentation</p>
-          <h2 id="sec-docs-title">Explore the NeoRU documentation.</h2>
-          <p class="home-section-lead">
-            User documentation covering what NeoRU is today, how to run it, hardware and DUs, interfaces and limits, published results, and verification — with instant client-side search.
-          </p>
-        </div>
-        <a class="button home-docs-cta" href={url('docs')}>Open Documentation</a>
-      </div>
-      <div class="docs-links">
-        {docCards.map((entry) => (
-          <a class="docs-entry" href={entry.href}>
-            <span class="eyebrow">{entry.tag}</span>
-            <h3>{entry.title}</h3>
-            <p>{entry.description}</p>
-            <span class="docs-entry-action">Read in Docs →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* Section: Paper / Publications */}
-  <section id="papers" class="home-anchor-section home-band-surface papers-section" aria-labelledby="sec-papers-title">
-    <div class="container papers-shell">
-      <div class="papers-head">
-        <p class="eyebrow">Research</p>
-        <h2 id="sec-papers-title">Publications</h2>
-      </div>
-      <PapersList headingLevel={3} />
-    </div>
-  </section>
-
-  {/* Section: Team */}
-  <section id="team" class="home-anchor-section about-flagship" aria-labelledby="sec-team-title">
-    <div class="container about-shell">
-      <header class="about-header">
-        <p class="eyebrow">People</p>
-        <h2 id="sec-team-title">Team</h2>
-        <p class="about-lead">Open-source radio systems research at CLIS Lab, Worcester Polytechnic Institute, Massachusetts, U.S.A.</p>
-      </header>
-      <div class="about-cards">
-        <article class="about-card">
-          <div class="about-monogram" aria-hidden="true">MN</div>
-          <div class="about-card-body">
-            <h3>Milad Natanzi</h3>
-            <p class="about-affil">CLIS Lab · ECE, WPI</p>
-          </div>
-        </article>
-        <article class="about-card">
-          <div class="about-monogram" aria-hidden="true">BT</div>
-          <div class="about-card-body">
-            <h3>Bo Tang</h3>
-            <p class="about-affil">CLIS Lab · ECE, WPI</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   {/* Partners & Collaborators Strip */}
   <section class="partners-strip" aria-label="Partners and collaborators">

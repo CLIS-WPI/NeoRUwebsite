@@ -7,17 +7,23 @@ import '../styles/global.css';
 import '../styles/pages.css';
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
-const nav = [
-  ['Home', 'home'],
+const nav: Array<[string, string]> = [
+  ['Home', ''],
   ['Benchmarks', 'benchmarks'],
   ['Roadmap', 'roadmap'],
   ['Docs', 'docs'],
-  ['Paper', 'papers'],
+  ['Paper', 'publications'],
   ['Team', 'team'],
 ];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const homeUrl = url();
-const sectionHref = (id: string) => `${homeUrl}#${id}`;
+const normalizePath = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const currentPath = normalizePath(Astro.url.pathname);
+const isCurrent = (slug: string) => {
+  const target = normalizePath(url(slug));
+  if (!slug) return currentPath === target;
+  return currentPath === target || currentPath.startsWith(target);
+};
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${base}/favicon-192x192.png`, Astro.site).href;
 const publishedPaperNodes = papersData.papers
@@ -86,10 +92,10 @@ const jsonLd = {
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={homeUrl} aria-label="NeoRU home"><span class="brand-icon"><Image src={miniLogo} width={260} format="webp" alt="" /></span><span class="brand-copy"><span>Neo<span class="brand-weight">RU</span></span><small>Intelligent Radio Systems</small></span></a>
-        <nav class="desktop-nav" aria-label="Main navigation">{nav.map(([label,id])=><a href={sectionHref(id)} data-section={id}>{label}</a>)}</nav>
+        <nav class="desktop-nav" aria-label="Main navigation">{nav.map(([label,slug])=><a href={url(slug)} aria-current={isCurrent(slug) ? 'page' : undefined}>{label}</a>)}</nav>
         <div class="header-actions">
           <a class="github-link" href="https://github.com/CLIS-WPI/NeoRUwebsite/" aria-label="Website repository on GitHub" title="NeoRU website repository">GitHub</a>
-          <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Mobile navigation">{nav.map(([label,id])=><a href={sectionHref(id)} data-section={id}>{label}</a>)}<a href="https://github.com/CLIS-WPI/NeoRUwebsite/" aria-label="Website repository on GitHub">GitHub</a></nav></details>
+          <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span></summary><nav aria-label="Mobile navigation">{nav.map(([label,slug])=><a href={url(slug)} aria-current={isCurrent(slug) ? 'page' : undefined}>{label}</a>)}<a href="https://github.com/CLIS-WPI/NeoRUwebsite/" aria-label="Website repository on GitHub">GitHub</a></nav></details>
         </div>
       </div>
     </header>
@@ -102,11 +108,11 @@ const jsonLd = {
           <span class="footer-org">CLIS Lab, Worcester Polytechnic Institute</span>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href={sectionHref('benchmarks')}>Benchmarks</a>
-          <a href={sectionHref('roadmap')}>Roadmap</a>
+          <a href={url('benchmarks')}>Benchmarks</a>
+          <a href={url('roadmap')}>Roadmap</a>
           <a href={url('docs')}>Docs</a>
-          <a href={sectionHref('papers')}>Paper</a>
-          <a href={sectionHref('team')}>Team</a>
+          <a href={url('publications')}>Paper</a>
+          <a href={url('team')}>Team</a>
           <a href={url('license')}>License</a>
           <a href="https://github.com/CLIS-WPI/NeoRUwebsite/">GitHub</a>
           <a href="https://www.linkedin.com/company/neoru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -126,29 +132,6 @@ const jsonLd = {
           if (mobileMenu) mobileMenu.open = false;
         });
       });
-
-      const sections = ['home', 'benchmarks', 'roadmap', 'docs', 'papers', 'team']
-        .map((id) => document.getElementById(id))
-        .filter((el): el is HTMLElement => el !== null);
-      if (sections.length > 0) {
-        const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.desktop-nav a[data-section]'));
-        const setActive = (id: string) => {
-          navLinks.forEach((a) => {
-            if (a.dataset.section === id) a.setAttribute('aria-current', 'location');
-            else a.removeAttribute('aria-current');
-          });
-        };
-        const observer = new IntersectionObserver(
-          (entries) => {
-            const visible = entries
-              .filter((e) => e.isIntersecting)
-              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-            if (visible?.target.id) setActive(visible.target.id);
-          },
-          { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.2, 0.5] },
-        );
-        sections.forEach((s) => observer.observe(s));
-      }
     </script>
   </body>
 </html>

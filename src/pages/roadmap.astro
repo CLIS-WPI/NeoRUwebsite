@@ -6,7 +6,7 @@ const page = await getEntry('pages', 'roadmap');
 if (!page) throw new Error('Roadmap content is missing.');
 ---
 <Layout title="Roadmap" description={page.data.description}>
-  <header class="page-heading container"><h1>Roadmap</h1></header>
+  <header class="roadmap-page-head container"><h1>Roadmap</h1></header>
   <section class="container roadmap-content" aria-label="Development milestones">
     <RoadmapStepper headingLevel={2} anchors />
   </section>
