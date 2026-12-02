@@ -318,8 +318,52 @@
   line-height: 1.45;
 }
 
+@media (max-width: 1023px) {
+  .bb-cap-card.is-closed.bb-side-left,
+  .bb-cap-card.is-closed.bb-side-right {
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
 @media (max-width: 639px) {
   .bb-section {
-    padding: 44px 0 52px;
+    padding: 28px 0 38px;
+  }
+
+  .bb-title {
+    font-size: clamp(22px, 6.2vw, 30px);
+    text-wrap: balance;
+  }
+
+  .bb-stage-grid {
+    gap: 16px;
+  }
+
+  .bb-hardware-frame {
+    max-width: 340px;
+  }
+
+  .bb-cards-col {
+    gap: 10px;
+  }
+
+  .bb-cap-card {
+    padding: 12px 13px;
+    border-radius: 14px;
+    gap: 11px;
+  }
+
+  .bb-cap-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .bb-cap-title {
+    font-size: 13.5px;
+  }
+
+  .bb-cap-desc {
+    font-size: 12px;
   }
 }

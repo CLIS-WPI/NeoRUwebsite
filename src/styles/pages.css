@@ -140,6 +140,11 @@
 .publication-sheet .prose > :last-child { margin-bottom: 0; }
 .publications-content > .text-link { display: inline-block; margin-top: 32px; }
 .not-found-actions { display: flex; gap: 16px; flex-wrap: wrap; padding-bottom: 140px; }
+@media (max-width: 1180px) and (min-width: 901px) {
+  .rs { --rs-dot: 116px; }
+  .rs-name { font-size: .96rem; }
+  .rs-meta { font-size: .8rem; }
+}
 @media (max-width: 900px) {
   .architecture-reading, .team-details { gap: 40px; grid-template-columns: 1fr 1.6fr; }
   .benchmark-panel-header, .benchmark-conditions { padding: 26px; }
@@ -149,6 +154,14 @@
   .team-people { gap: 36px; grid-template-columns: repeat(2, minmax(0, 280px)); justify-content: center; }
   .team-person { flex-direction: column; gap: 24px; }
   .roadmap-introduction { gap: 24px; }
+  .rs { --rs-dot: 96px; --rs-row: 108px; }
+  .rs-track { grid-template-columns: minmax(0, 1fr); }
+  .rs-line, .rs-fill { top: calc(var(--rs-row) / 2); left: calc(var(--rs-dot) / 2 - 1px); width: 2px; }
+  .rs-line { height: calc(var(--rs-row) * (var(--rs-n) - 1)); background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--muted) 42%, transparent) 0 6px, transparent 6px 12px); }
+  .rs-fill { height: calc(var(--rs-row) * var(--rs-c)); transform-origin: center top; }
+  .rs.is-armed .rs-fill { transform: scaleY(0); }
+  .rs-tab { flex-direction: row; gap: 16px; height: var(--rs-row); padding: 0; text-align: left; }
+  .rs.is-enhanced .rs-tab[aria-selected=true]::after { content: none; }
 }
 @media (max-width: 680px) {
   .page-heading { padding-top: 64px; padding-bottom: 40px; }
@@ -174,6 +187,7 @@
   .reading-aside, .team-affiliation-label { margin-bottom: 38px; }
   .benchmark-panel-header { display: block; padding: 24px 20px; }
   .baseline-badge { display: inline-block; margin-top: 20px; font-size: .8rem; }
+  .benchmark-table-wrap { -webkit-overflow-scrolling: touch; }
   .benchmark-table th, .benchmark-table td { padding: 22px 16px; }
   .benchmark-table thead th { font-size: .8rem; }
   .benchmark-table tbody th { font-size: .95rem; }
@@ -187,21 +201,14 @@
   .roadmap-introduction { display: block; padding-bottom: 40px; }
   .roadmap-datestamp { margin-top: 24px; }
   .roadmap-datestamp time { display: inline; margin-left: 4px; }
-  .rs { --rs-dot: 104px; --rs-row: 114px; }
-  .rs-track { grid-template-columns: minmax(0, 1fr); }
-  .rs-line, .rs-fill { top: calc(var(--rs-row) / 2); left: calc(var(--rs-dot) / 2 - 1px); width: 2px; }
-  .rs-line { height: calc(var(--rs-row) * (var(--rs-n) - 1)); background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--muted) 42%, transparent) 0 6px, transparent 6px 12px); }
-  .rs-fill { height: calc(var(--rs-row) * var(--rs-c)); transform-origin: center top; }
-  .rs.is-armed .rs-fill { transform: scaleY(0); }
-  .rs-tab { flex-direction: row; gap: 16px; height: var(--rs-row); padding: 0; text-align: left; }
-  .rs.is-enhanced .rs-tab[aria-selected=true]::after { content: none; }
-  .rs-panel { padding: 26px 22px 6px; border-radius: 16px; }
+  .rs-panel { padding: 24px 20px 8px; border-radius: 16px; }
   .rs-panel-title { font-size: 1.45rem; }
   .rs-items { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+  .rs-item { padding: 16px 0; gap: 12px; }
   .docs-links { display: block; }
-  .docs-entry, .docs-entry:first-child { padding: 30px 0; }
+  .docs-entry, .docs-entry:first-child { padding: 26px 0; }
   .docs-entry + .docs-entry { border-left: none; border-top: 1px solid var(--line); }
-  .docs-entry > p { margin-bottom: 22px; }
+  .docs-entry > p { margin-bottom: 20px; }
   .docs-intro { margin-bottom: 30px; }
   .process-layout { display: block; }
   .process-aside { position: static; margin-bottom: 46px; }
@@ -212,5 +219,18 @@
   .team-person h2 { font-size: 1.6rem; }
   .publication-sheet { display: block; padding: 28px; }
   .publication-sheet > svg { width: 48px; height: 48px; margin-bottom: 26px; }
+}
+@media (max-width: 480px) {
+  .rs { --rs-dot: 84px; --rs-row: 96px; }
+  .rs-tab { gap: 14px; }
+  .rs-name { font-size: .98rem; }
+  .rs-meta { font-size: .82rem; }
+  .rs-panel { padding: 20px 16px 6px; }
+  .benchmark-table th, .benchmark-table td { padding: 16px 12px; }
+  .benchmark-value { font-size: 1.85rem; }
+  .benchmark-conditions dl { grid-template-columns: 1fr; gap: 16px; }
+  .about-card { padding: 18px; gap: 14px; border-radius: 16px; }
+  .about-monogram { width: 46px; height: 46px; flex-basis: 46px; border-radius: 12px; font-size: 14px; }
+  .about-card-body h2, .about-card-body h3 { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .docs-entry { transition: none; } }

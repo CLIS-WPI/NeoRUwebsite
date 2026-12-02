@@ -1208,6 +1208,30 @@ button[data-search-full]:hover {
     gap: 4px;
     padding: 15px 16px;
   }
+  #nd-docs-layout {
+    overflow-x: clip;
+  }
+  #nd-page .prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 420px) {
+  .nr-summary-item {
+    padding: 12px 10px;
+  }
+  .nr-summary-value {
+    font-size: 1.65rem;
+  }
+  .nr-summary-label {
+    font-size: 0.68rem;
+    white-space: normal;
+  }
+  .nr-conditions {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Apple HIG Accessibility Overrides ---------- */

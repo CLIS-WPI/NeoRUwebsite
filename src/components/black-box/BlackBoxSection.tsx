@@ -267,22 +267,25 @@ export const BlackBoxSection: React.FC<BlackBoxSectionProps> = ({
     if (!el) return;
 
     let timer: number | undefined;
+    const isCompactViewport = window.innerWidth < 1024;
+    const openThreshold = isCompactViewport ? 0.12 : 0.28;
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
 
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+        if (entry.isIntersecting && entry.intersectionRatio >= openThreshold) {
           if (timer) window.clearTimeout(timer);
           timer = window.setTimeout(() => {
             setIsOpen(true);
-          }, 420);
+          }, isCompactViewport ? 280 : 420);
         } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.5) {
           if (timer) window.clearTimeout(timer);
           setIsOpen(false);
         }
       },
-      { threshold: [0, 0.35] },
+      { threshold: [0, openThreshold] },
     );
 
     observer.observe(el);

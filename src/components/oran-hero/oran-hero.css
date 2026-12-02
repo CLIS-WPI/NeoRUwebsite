@@ -732,12 +732,49 @@
   color: #0066cc;
 }
 
-/* Tablet (<1024px) */
+/* Tablet (768px–1023px) */
 @media (max-width: 1023px) {
+  .oran-hero-slide {
+    scroll-margin-top: 92px;
+    padding: 16px 0 36px;
+  }
+
+  .oran-stage-25d {
+    height: clamp(190px, 27vh, 235px);
+  }
+
+  .oran-hw-img-ocu {
+    height: clamp(136px, 20vh, 178px);
+  }
+
+  .oran-hw-img-odu {
+    height: clamp(98px, 14vh, 126px);
+  }
+
+  .oran-hw-img-oru {
+    height: clamp(154px, 23vh, 196px);
+  }
+
+  .oran-rf-waves {
+    right: -38px;
+    width: 44px;
+  }
+
+  .oran-link-pill {
+    padding: 3px 9px;
+    font-size: 11px;
+  }
+
+  .oran-node-badge {
+    min-width: 92px;
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+
   .oran-bottom-grid {
     grid-template-columns: 1fr;
-    gap: 30px;
-    margin-top: 16px;
+    gap: 36px;
+    margin-top: 18px;
   }
 
   .oran-bracket-wrap {
@@ -765,6 +802,22 @@
 
 /* Mobile (<768px): Stack the 3-node architecture vertically instead of cramping horizontally */
 @media (max-width: 767px) {
+  .oran-hero-slide {
+    scroll-margin-top: 66px;
+    padding: 20px 0 42px;
+  }
+
+  .oran-hero-title {
+    font-size: clamp(23px, 6.4vw, 30px);
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+
+  .oran-hero-subtitle {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
   .oran-stage-shell,
   .oran-replay-btn {
     display: none;
@@ -774,7 +827,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 18px 0 8px;
+    margin: 18px 0 6px;
     width: 100%;
   }
 
@@ -782,35 +835,57 @@
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     padding: 12px 14px;
-    border-radius: 12px;
+    border-radius: 14px;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   }
 
   .oran-mobile-oru {
     border-color: #0066cc;
     background: #f0f7ff;
+    box-shadow: 0 6px 18px rgba(0, 102, 204, 0.12);
+  }
+
+  .oran-mobile-thumb {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .oran-mobile-node-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
   }
 
   .oran-mobile-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 68px;
-    padding: 6px 12px;
-    border-radius: 8px;
+    min-width: 60px;
+    padding: 3px 10px;
+    border-radius: 7px;
     border: 1px solid transparent;
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 750;
+    line-height: 1.25;
     flex-shrink: 0;
   }
 
   .oran-mobile-desc {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     color: #1e293b;
+    line-height: 1.35;
   }
 
   .oran-mobile-connector {
@@ -821,8 +896,12 @@
 
   .oran-mobile-line {
     width: 2.5px;
-    height: 14px;
+    height: 12px;
     background: #64748b;
+  }
+
+  .oran-mobile-line-f1 {
+    background: #0d9488;
   }
 
   .oran-mobile-line-blue {
@@ -839,20 +918,69 @@
     color: #0f172a;
   }
 
-  .oran-status-pill {
-    white-space: normal;
-    text-align: center;
-    max-width: calc(100% - 20px);
-    font-size: 12px;
-    padding: 6px 12px;
+  .oran-bottom-grid {
+    gap: 38px;
+    margin-top: 18px;
   }
 
   .oran-eco-card {
-    padding-bottom: 36px;
+    padding: 16px 14px 40px;
   }
 
   .oran-neoru-card {
-    padding-bottom: 34px;
+    padding: 14px 14px 40px;
+  }
+
+  .oran-project-chip {
+    padding: 10px 8px;
+  }
+
+  .oran-project-name {
+    font-size: 13px;
+  }
+
+  .oran-project-role {
+    font-size: 11px;
+  }
+
+  .oran-status-pill {
+    white-space: normal;
+    text-align: center;
+    max-width: calc(100% - 16px);
+    width: max-content;
+    font-size: 11.5px;
+    line-height: 1.3;
+    padding: 6px 12px;
+  }
+
+  .oran-neoru-logo-img {
+    width: 82px;
+  }
+
+  .oran-neoru-title {
+    font-size: 20px;
+  }
+
+  .oran-neoru-list {
+    font-size: 12.5px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 390px) {
+  .oran-mobile-node {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .oran-mobile-thumb {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+  }
+
+  .oran-projects-row {
+    gap: 8px;
   }
 }
 
