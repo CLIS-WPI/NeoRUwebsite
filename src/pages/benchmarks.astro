@@ -3,67 +3,159 @@ import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import baseline from '../data/benchmarks.json';
 import { url } from '../lib/site';
+
 const page = await getEntry('pages', 'benchmarks');
 if (!page) throw new Error('Benchmarks content is missing.');
 const { Content } = await render(page);
+
 const labels = baseline.statusLabels as Record<string, string>;
 const asOf = new Date(`${baseline.statusAsOf}T00:00:00Z`);
-const asOfText = asOf.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const asOfText = asOf.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const statusCounts = {
+  measured: baseline.areas.filter((a) => a.status === 'measured').length,
+  in_progress: baseline.areas.filter((a) => a.status === 'in_progress').length,
+  soon: baseline.areas.filter((a) => a.status === 'soon').length,
+  planned: baseline.areas.filter((a) => a.status === 'planned').length,
+};
 ---
-<Layout title={page.data.title} description={page.data.description}>
+
+<Layout title="Benchmarks" description={page.data.description}>
   <header class="container benchmarks-shell benchmarks-page-head">
     <p class="eyebrow">{page.data.eyebrow}</p>
     <h1>{page.data.title}</h1>
     <p class="benchmarks-lead">{page.data.description}</p>
   </header>
+
+  {/* 1. At-a-glance Side-by-Side Comparison: NeoRU Target vs Reference Baseline */}
+  <section class="container benchmarks-shell bm-compare-section" aria-labelledby="baseline-title">
+    <div class="bm-compare-grid">
+      {/* NeoRU Target Card */}
+      <article class="bm-card bm-card-neoru">
+        <div class="bm-card-top">
+          <span class="bm-card-kicker">NeoRU</span>
+          <span class="status status-soon">Engineering target</span>
+        </div>
+        <div class="bm-kpi-row">
+          <div class="bm-kpi">
+            <strong class="bm-kpi-value">~1</strong>
+            <span class="bm-kpi-unit">CPU core</span>
+          </div>
+        </div>
+        <p class="bm-card-note">
+          Target for one 20 MHz, 2×2 carrier. Not yet measured end to end — NeoRU figures will appear here once measured under the matched conditions below.
+        </p>
+      </article>
+
+      {/* Reference Software O-RU Baseline Card */}
+      <article class="bm-card bm-card-ref">
+        <div class="bm-card-top">
+          <h2 id="baseline-title" class="bm-card-heading">Reference Software O-RU</h2>
+          <span class="status status-measured">B0 Baseline</span>
+        </div>
+        <div class="bm-kpi-row bm-kpi-pair">
+          {baseline.metrics.map((metric) => (
+            <div class="bm-kpi">
+              <strong class="bm-kpi-value">{metric.value}</strong>
+              <span class="bm-kpi-unit">{metric.unit}</span>
+              <span class="bm-kpi-scope">{metric.scope}</span>
+            </div>
+          ))}
+        </div>
+        <p class="bm-card-note">
+          Reference baseline measured with NeoRU's own B0 harness under the matched test conditions below.
+        </p>
+      </article>
+    </div>
+
+    {/* Shared Test Conditions Strip */}
+    <div class="bm-conditions-card">
+      <div class="bm-conditions-head">
+        <h3>Shared test conditions</h3>
+        <span>Same harness &amp; host for fair comparison</span>
+      </div>
+      <dl class="bm-conditions-grid">
+        {baseline.conditions.map((condition) => (
+          <div>
+            <dt>{condition.label}</dt>
+            <dd>{condition.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="bm-footnote">
+        <strong>Measurement record:</strong> {baseline.evidenceNote}
+      </p>
+    </div>
+  </section>
+
+  {/* 2. Benchmark Coverage & Measurement Status Board */}
   <section class="container benchmarks-shell benchmark-status-section" aria-labelledby="status-title">
     <div class="benchmark-panel status-board">
       <div class="benchmark-panel-header">
-        <div><p class="eyebrow">At a glance</p><h2 id="status-title">What is measured, and what comes next</h2></div>
-        <p class="status-asof">Status as of <time datetime={baseline.statusAsOf}>{asOfText}</time></p>
+        <div>
+          <p class="eyebrow">Benchmark coverage</p>
+          <h2 id="status-title">What is measured, and what comes next</h2>
+        </div>
+        <p class="status-asof">
+          Status as of <time datetime={baseline.statusAsOf}>{asOfText}</time>
+        </p>
       </div>
-      <div class="benchmark-table-wrap">
-        <table class="benchmark-table status-table">
-          <caption class="visually-hidden">NeoRU benchmark areas and their measurement status</caption>
-          <thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
-          <tbody>{baseline.areas.map((area) => (
-            <tr id={`area-${area.id}`}><th scope="row">{area.area}</th><td><span class={`status status-${area.status}`}>{labels[area.status]}</span></td><td>{area.note}</td></tr>
-          ))}</tbody>
-        </table>
+
+      {/* 4-Counter Quick Summary Strip */}
+      <div class="bm-summary-strip" aria-label="Benchmark area status counts">
+        <div class="bm-count-pill">
+          <strong class="bm-count-num bm-count-measured">{statusCounts.measured}</strong>
+          <span>{labels.measured}</span>
+        </div>
+        <div class="bm-count-pill">
+          <strong class="bm-count-num bm-count-progress">{statusCounts.in_progress}</strong>
+          <span>{labels.in_progress}</span>
+        </div>
+        <div class="bm-count-pill">
+          <strong class="bm-count-num bm-count-soon">{statusCounts.soon}</strong>
+          <span>{labels.soon}</span>
+        </div>
+        <div class="bm-count-pill">
+          <strong class="bm-count-num bm-count-planned">{statusCounts.planned}</strong>
+          <span>{labels.planned}</span>
+        </div>
       </div>
+
+      <div class="bm-area-list" role="list">
+        {baseline.areas.map((area) => (
+          <div id={`area-${area.id}`} class="bm-area-row" role="listitem">
+            <div class="bm-area-main">
+              <div class="bm-area-title">{area.area}</div>
+              <p class="bm-area-note">{area.note}</p>
+            </div>
+            <span class={`status status-${area.status}`}>{labels[area.status]}</span>
+          </div>
+        ))}
+      </div>
+
       <div class="benchmark-conditions status-legend">
         <h3>Status labels</h3>
         <dl>
-          <div><dt>{labels.measured}</dt><dd>Measured under stated conditions, with a run record; figures are published here with those conditions.</dd></div>
-          <div><dt>{labels.in_progress}</dt><dd>Measurement under way. Nothing is shown as a result until it is complete.</dd></div>
-          <div><dt>{labels.soon}</dt><dd>Next in line. The method is fixed; the measurement has not been counted yet.</dd></div>
+          <div><dt>{labels.measured}</dt><dd>Measured under stated conditions, with a run record; figures publish here with those conditions.</dd></div>
+          <div><dt>{labels.in_progress}</dt><dd>Measurement under way. Nothing is shown as a result until complete.</dd></div>
+          <div><dt>{labels.soon}</dt><dd>Next in line. The method is fixed; the counted run is next.</dd></div>
           <div><dt>{labels.planned}</dt><dd>On the roadmap, not yet started.</dd></div>
         </dl>
       </div>
     </div>
   </section>
-  <section class="container benchmarks-shell benchmark-content" aria-labelledby="baseline-title">
-    <div class="benchmark-panel">
-      <div class="benchmark-panel-header">
-        <div><p class="eyebrow">{baseline.label}</p><h2 id="baseline-title">{baseline.implementation}</h2></div>
-        <span class="baseline-badge">Reference measurement</span>
-      </div>
-      <div class="benchmark-table-wrap">
-        <table class="benchmark-table">
-          <caption class="visually-hidden">{baseline.label}: {baseline.implementation} measurements and scope</caption>
-          <thead><tr><th scope="col">Measurement</th><th scope="col">Result</th><th scope="col">Measurement scope</th></tr></thead>
-          <tbody>{baseline.metrics.map((metric) => (
-            <tr><th scope="row">{metric.label}</th><td><strong class="benchmark-value">{metric.value}</strong><span class="benchmark-unit">{metric.unit}</span></td><td>{metric.scope}</td></tr>
-          ))}</tbody>
-        </table>
-      </div>
-      <div class="benchmark-conditions">
-        <h3>Conditions matter.</h3>
-        <dl>{baseline.conditions.map((condition) => (<div><dt>{condition.label}</dt><dd>{condition.value}</dd></div>))}</dl>
-      </div>
+
+  {/* 3. Methodology Note & Next Step */}
+  <section class="container benchmarks-shell bm-method-section">
+    <article class="prose bm-method-prose"><Content /></article>
+    <div class="page-crosslink">
+      <span>From the reference baseline to a matched comparison.</span>
+      <a class="text-link" href={url('roadmap')}>Follow the roadmap →</a>
     </div>
-    <p class="evidence-note"><span>Measurement record</span>{baseline.evidenceNote}</p>
-    <div class="benchmark-reading"><article class="prose"><Content /></article></div>
-    <div class="page-crosslink"><span>From the reference run to a matched comparison.</span><a class="text-link" href={url('roadmap')}>Follow the roadmap</a></div>
   </section>
 </Layout>
