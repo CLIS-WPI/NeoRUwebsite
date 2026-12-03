@@ -2,13 +2,34 @@
   "label": "Baseline — NeoRU B0 measurement of ProtO-RU",
   "implementation": "ProtO-RU",
   "conditions": [
-    { "label": "Channel bandwidth", "value": "20 MHz" },
-    { "label": "MIMO", "value": "2×2" },
-    { "label": "Subcarrier spacing", "value": "30 kHz" },
-    { "label": "Traffic", "value": "Saturated test UE" },
-    { "label": "Radio path", "value": "Null radio (no RF)" },
-    { "label": "CPU", "value": "AMD EPYC 9354" },
-    { "label": "Core configuration", "value": "Isolated cores" }
+    {
+      "label": "Channel bandwidth",
+      "value": "20 MHz"
+    },
+    {
+      "label": "MIMO",
+      "value": "2×2"
+    },
+    {
+      "label": "Subcarrier spacing",
+      "value": "30 kHz"
+    },
+    {
+      "label": "Traffic",
+      "value": "Saturated test UE"
+    },
+    {
+      "label": "Radio path",
+      "value": "Null radio (no RF)"
+    },
+    {
+      "label": "CPU",
+      "value": "AMD EPYC 9354"
+    },
+    {
+      "label": "Core configuration",
+      "value": "Isolated cores"
+    }
   ],
   "metrics": [
     {
@@ -26,5 +47,80 @@
       "scope": "O-RU and DU together (NeoRU B0)"
     }
   ],
-  "evidenceNote": "NeoRU's own B0 measurement of the ProtO-RU reference stack under the conditions above. These figures are not ProtO-RU publications, and they are not NeoRU O-RU performance. A fuller public method note may follow; run identifiers are withheld from this site for now."
+  "evidenceNote": "NeoRU's own B0 measurement of the ProtO-RU reference stack under the conditions above. These figures are not ProtO-RU publications, and they are not NeoRU O-RU performance. A fuller public method note may follow; run identifiers are withheld from this site for now.",
+  "statusAsOf": "2026-12-03",
+  "statusLabels": {
+    "measured": "Measured",
+    "in_progress": "In progress",
+    "soon": "Soon",
+    "planned": "Planned"
+  },
+  "areas": [
+    {
+      "id": "timing-core",
+      "area": "Timing core: wake-up lateness and CPU duty",
+      "status": "measured",
+      "note": "Microbenchmarks on reserved cores across several host profiles. Figures appear here with their conditions once the paper is submitted."
+    },
+    {
+      "id": "components",
+      "area": "Real-time components: BFP codec, OFDM, RE mapping, event ring, configuration switch",
+      "status": "measured",
+      "note": "Each component measured against a latency budget fixed before its run. Figures to follow with the paper."
+    },
+    {
+      "id": "uplink-timing",
+      "area": "Uplink send time against the Ta3 window, with an unmodified OCUDU DU",
+      "status": "measured",
+      "note": "Null radio, no RF. Measured on a packet capture of the fronthaul. Figures to follow with the paper."
+    },
+    {
+      "id": "long-run",
+      "area": "Long-run stability of a polling data-plane thread",
+      "status": "in_progress",
+      "note": "Six-hour soak measured; a repeat under the final host profile is running."
+    },
+    {
+      "id": "end-to-end-correctness",
+      "area": "End-to-end uplink sample correctness, judged against an independent reference",
+      "status": "soon",
+      "note": "Virtual-radio loopback with an unmodified DU. Diagnostic runs are complete; the counted run is next."
+    },
+    {
+      "id": "resources",
+      "area": "NeoRU CPU cores, memory and power at the reference load",
+      "status": "soon",
+      "note": "Measured under the same conditions as the reference baseline below, then shown beside it."
+    },
+    {
+      "id": "data-plane-cores",
+      "area": "Data plane on one or two cores",
+      "status": "in_progress",
+      "note": "The I/O cost measurement under way decides between one core and two."
+    },
+    {
+      "id": "mimo",
+      "area": "4×4 and 8×8 MIMO",
+      "status": "planned",
+      "note": "Software MIMO sweep on the virtual radio."
+    },
+    {
+      "id": "wideband",
+      "area": "100 MHz carriers",
+      "status": "planned",
+      "note": "Wider carriers on the same measurement method."
+    },
+    {
+      "id": "rf",
+      "area": "Real radio: USRP N310, conducted",
+      "status": "planned",
+      "note": "Level 4, on the cabled radio bench. No over-the-air transmission."
+    },
+    {
+      "id": "platforms",
+      "area": "Other CPU platforms: Intel x86 and Arm",
+      "status": "planned",
+      "note": "The same benchmarks on a second host, to show what carries across hardware."
+    }
+  ]
 }

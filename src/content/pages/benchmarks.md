@@ -10,6 +10,12 @@ CPU use is reported as a median number of CPU cores for ProtO-RU under NeoRU's B
 
 NeoRU’s goal of running one 20 MHz, 2×2 carrier on about one CPU core is a target. It has not been demonstrated by an end-to-end NeoRU O-RU measurement, and no speedup or efficiency comparison is claimed here.
 
+## How results are published
+
+Each area in the table above moves from **Planned** to **Soon** to **In progress** to **Measured**. A figure appears on this page only when its measurement is complete, together with its test configuration, measurement scope and limitations. Diagnostic runs, which we use to find and fix problems, are never shown as results.
+
+Results that belong to a paper in preparation appear here once the paper is submitted.
+
 ## Evidence and comparability
 
 The baseline measurement method and NeoRU's B0 measurement of ProtO-RU are complete. A fuller public method note may follow; run identifiers are withheld from this site for now.

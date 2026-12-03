@@ -131,6 +131,24 @@ test('published benchmarks preserve the reference identity, caveat, and power sc
   assert.doesNotMatch(docsResults, /2026112[23]T/);
 });
 
+test('the benchmark status board lists every area with a valid status and no unpublished figures', () => {
+  const benchmark = data('benchmarks');
+  assert.match(benchmark.statusAsOf, /^\d{4}-\d{2}-\d{2}$/);
+  const statuses = ['measured', 'in_progress', 'soon', 'planned'];
+  for (const status of statuses) assert.ok(typeof benchmark.statusLabels[status] === 'string' && benchmark.statusLabels[status].trim(), `missing label for ${status}`);
+  assert.ok(benchmark.areas.length > 0);
+  assert.equal(new Set(benchmark.areas.map((area) => area.id)).size, benchmark.areas.length, 'Duplicate benchmark area IDs');
+  for (const area of benchmark.areas) {
+    assert.ok(statuses.includes(area.status), `${area.id}: unsupported status`);
+    for (const key of ['id', 'area', 'note']) assert.ok(typeof area[key] === 'string' && area[key].trim(), `${area.id}: missing ${key}`);
+    // Results are published as metrics with conditions, never inside a status note.
+    assert.doesNotMatch(area.note, /\d\s*(?:ns|µs|us|ms|%|W\b|cores?\b|CPU cores?\b)/i, `${area.id}: a status note must not carry a figure`);
+  }
+  const body = text(read(pageFile('benchmarks')));
+  assert.match(body, /What is measured, and what comes next/);
+  for (const area of benchmark.areas) assert.ok(body.includes(area.area), `${area.id}: missing from the page`);
+});
+
 test('withheld preliminary event-ring result is absent from published assets', () => {
   for (const file of files(dist).filter((path) => /\.(?:html|js|json|xml|txt)$/i.test(path))) {
     const body = text(read(file));
