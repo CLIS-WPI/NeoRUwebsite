@@ -277,27 +277,47 @@
   .paper-row { flex-direction: column; gap: 12px; padding: 18px 0; }
 }
 @media (prefers-reduced-motion: reduce) { .docs-entry, .paper-card { transition: none; } }
-/* Benchmarks: status board */
+/* Benchmarks: refined header, shell & status board */
+.benchmarks-shell { max-width: 1120px; }
+.benchmarks-page-head { padding: 38px 0 28px; }
+.benchmarks-page-head .eyebrow { margin-bottom: 8px; color: var(--accent); font-size: 11.5px; letter-spacing: 0.14em; }
+.benchmarks-page-head h1 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); font-weight: 650; letter-spacing: -0.038em; line-height: 1.12; color: #0f172a; }
+.benchmarks-lead { margin: 10px 0 0; max-width: 680px; font-size: 15.5px; line-height: 1.58; color: var(--muted); }
+.benchmark-status-section { padding-bottom: 36px; }
+.benchmarks-shell.benchmark-content { padding-bottom: 72px; }
+.benchmarks-shell .benchmark-panel-header { padding: 24px 28px; }
+.benchmarks-shell .benchmark-panel-header h2 { font-size: clamp(1.3rem, 2.2vw, 1.65rem); margin: 6px 0 0; }
 .status-board { margin-bottom: 0; }
-.status-asof { margin: 0; font-size: .875rem; color: var(--muted); white-space: nowrap; }
-.status-asof time { display: block; color: var(--text); font-weight: 550; }
-.status-table th[scope="row"] { font-size: 1rem; line-height: 1.45; max-width: 420px; }
+.status-asof { margin: 0; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.status-asof time { display: block; color: var(--text); font-weight: 560; }
+.status-table th, .status-table td { padding: 17px 28px; }
+.status-table th[scope="row"] { font-size: .95rem; line-height: 1.45; max-width: 400px; color: #0f172a; }
 .status-table td:nth-child(2) { white-space: nowrap; }
-.status-table td:last-child { line-height: 1.55; }
-.status-measured { color: var(--green); }
-.status-soon { color: var(--accent); }
-.status-legend dl { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 760px) {
-  .status-asof { white-space: normal; margin-top: 16px; }
-  .status-legend dl { grid-template-columns: 1fr; }
-}
+.status-table td:last-child { font-size: .9rem; line-height: 1.55; }
+.status-table .status { padding: 4px 11px; font-size: 12px; font-weight: 600; }
+.status-measured { color: #166534; background: #ecfdf5; border-color: rgba(39, 112, 75, 0.22); }
+.status-table .status-in_progress { color: #854d0e; background: #fffbeb; border-color: rgba(180, 123, 25, 0.25); }
+.status-soon { color: #0052a3; background: #eef6ff; border-color: rgba(0, 102, 204, 0.22); }
+.status-table .status-planned { color: #475569; background: #f4f5f7; border-color: rgba(15, 23, 42, 0.1); }
+.status-legend { padding: 22px 28px; }
+.status-legend h3 { margin-bottom: 14px; font-size: 1rem; }
+.status-legend dl { grid-template-columns: repeat(2, 1fr); gap: 16px 28px; }
+.status-legend dd { font-size: .88rem; }
 /* Screen-reader-only text (table captions); was referenced but undefined */
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 760px) {
+  .benchmarks-page-head { padding: 26px 0 20px; }
+  .benchmarks-lead { font-size: 14.5px; }
+  .benchmark-status-section { padding-bottom: 28px; }
+  .benchmarks-shell.benchmark-content { padding-bottom: 56px; }
+  .benchmarks-shell .benchmark-panel-header { padding: 20px; }
+  .status-asof { white-space: normal; margin-top: 12px; }
+  .status-legend { padding: 20px; }
+  .status-legend dl { grid-template-columns: 1fr; gap: 14px; }
   .status-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .status-table, .status-table tbody, .status-table tr, .status-table th, .status-table td { display: block; width: 100%; }
-  .status-table tbody tr { padding: 18px 20px; }
+  .status-table tbody tr { padding: 16px 18px; }
   .status-table tbody th[scope="row"], .status-table td { padding: 0; max-width: none; }
-  .status-table td:nth-child(2) { margin: 10px 0 8px; }
-  .status-table td:last-child { font-size: .9rem; }
+  .status-table td:nth-child(2) { margin: 9px 0 7px; }
+  .status-table td:last-child { font-size: .88rem; }
 }

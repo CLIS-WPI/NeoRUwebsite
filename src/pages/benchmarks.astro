@@ -1,7 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import PageHeading from '../components/PageHeading.astro';
 import baseline from '../data/benchmarks.json';
 import { url } from '../lib/site';
 const page = await getEntry('pages', 'benchmarks');
@@ -12,8 +11,12 @@ const asOf = new Date(`${baseline.statusAsOf}T00:00:00Z`);
 const asOfText = asOf.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Layout title={page.data.title} description={page.data.description}>
-  <PageHeading {...page.data} />
-  <section class="container benchmark-content" aria-labelledby="status-title">
+  <header class="container benchmarks-shell benchmarks-page-head">
+    <p class="eyebrow">{page.data.eyebrow}</p>
+    <h1>{page.data.title}</h1>
+    <p class="benchmarks-lead">{page.data.description}</p>
+  </header>
+  <section class="container benchmarks-shell benchmark-status-section" aria-labelledby="status-title">
     <div class="benchmark-panel status-board">
       <div class="benchmark-panel-header">
         <div><p class="eyebrow">At a glance</p><h2 id="status-title">What is measured, and what comes next</h2></div>
@@ -39,7 +42,7 @@ const asOfText = asOf.toLocaleDateString('en-GB', { day: 'numeric', month: 'long
       </div>
     </div>
   </section>
-  <section class="container benchmark-content" aria-labelledby="baseline-title">
+  <section class="container benchmarks-shell benchmark-content" aria-labelledby="baseline-title">
     <div class="benchmark-panel">
       <div class="benchmark-panel-header">
         <div><p class="eyebrow">{baseline.label}</p><h2 id="baseline-title">{baseline.implementation}</h2></div>
