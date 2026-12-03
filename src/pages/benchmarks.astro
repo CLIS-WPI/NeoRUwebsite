@@ -7,9 +7,38 @@ import { url } from '../lib/site';
 const page = await getEntry('pages', 'benchmarks');
 if (!page) throw new Error('Benchmarks content is missing.');
 const { Content } = await render(page);
+const labels = baseline.statusLabels as Record<string, string>;
+const asOf = new Date(`${baseline.statusAsOf}T00:00:00Z`);
+const asOfText = asOf.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Layout title={page.data.title} description={page.data.description}>
   <PageHeading {...page.data} />
+  <section class="container benchmark-content" aria-labelledby="status-title">
+    <div class="benchmark-panel status-board">
+      <div class="benchmark-panel-header">
+        <div><p class="eyebrow">At a glance</p><h2 id="status-title">What is measured, and what comes next</h2></div>
+        <p class="status-asof">Status as of <time datetime={baseline.statusAsOf}>{asOfText}</time></p>
+      </div>
+      <div class="benchmark-table-wrap">
+        <table class="benchmark-table status-table">
+          <caption class="visually-hidden">NeoRU benchmark areas and their measurement status</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+          <tbody>{baseline.areas.map((area) => (
+            <tr id={`area-${area.id}`}><th scope="row">{area.area}</th><td><span class={`status status-${area.status}`}>{labels[area.status]}</span></td><td>{area.note}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <div class="benchmark-conditions status-legend">
+        <h3>Status labels</h3>
+        <dl>
+          <div><dt>{labels.measured}</dt><dd>Measured under stated conditions, with a run record; figures are published here with those conditions.</dd></div>
+          <div><dt>{labels.in_progress}</dt><dd>Measurement under way. Nothing is shown as a result until it is complete.</dd></div>
+          <div><dt>{labels.soon}</dt><dd>Next in line. The method is fixed; the measurement has not been counted yet.</dd></div>
+          <div><dt>{labels.planned}</dt><dd>On the roadmap, not yet started.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
   <section class="container benchmark-content" aria-labelledby="baseline-title">
     <div class="benchmark-panel">
       <div class="benchmark-panel-header">
