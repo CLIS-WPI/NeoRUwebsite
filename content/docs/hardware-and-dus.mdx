@@ -1,32 +1,44 @@
 ---
-title: Hardware and DUs
-description: Servers, radios and distributed units — what NeoRU targets, and what interoperability will mean.
+title: Hardware, OS & DU prerequisites
+description: Compute servers, OS/kernel requirements, RF front-ends, and O-DU interoperability policy.
 ---
 
-<Lead>NeoRU is software first: a commodity server CPU is the primary path. Radios and DUs are named only as targets or as systems under test, never as certified partners, until a published validation says so.</Lead>
+<Lead>NeoRU is software first: a commodity x86_64 server CPU is the primary path. Radios and DUs are named only as targets or as systems under test, never as certified partners, until a published validation says so.</Lead>
 
 ## Compute host
 
 | Item | Status |
 | --- | --- |
 | General-purpose x86_64 server | **Primary target** — NeoRU is designed to run without a GPU or FPGA |
+| AArch64 portability | Verified in CI under emulation so accidental x86 assumptions fail early |
 | GPU or FPGA acceleration | **Optional targets** for heavy stages later; not required for the first measured path |
 | Dedicated OpenRU-class board | **Later direction**, not a product that exists as NeoRU today |
 
-Host tuning (core isolation, NUMA, timers) matters for real-time behaviour. Exact checklists belong with a release's operator guide, not with unpublished lab procedures.
+## OS, kernel & toolchain prerequisites
 
-## Radios
+Real-time O-RU execution depends on predictable Linux host configuration. NeoRU's `Host platform profile` (<Status s="done" />) performs automated pre-start checks covering:
 
-| Radio | Role |
+- **CPU core isolation:** Dedicated isolated cores for the real-time data plane (`Core plan` / `Executor`).
+- **NUMA locality:** Memory, isolated cores, and the fronthaul NIC pinned to the same NUMA node.
+- **PCIe links & AF_XDP NIC support:** Ethernet interface capable of Linux AF_XDP packet I/O.
+- **Timers & kernel latency:** High-resolution timers and low-jitter kernel settings (e.g., isolated cores / RT tuning).
+
+<Callout title="Exact OS versions & compiler dependencies">
+  Exact supported Linux distributions, kernel versions (including RT-Preempt requirements), Rust/C/C++ compiler versions, and system library dependencies will be published in the operator guide alongside the public source release.
+</Callout>
+
+## RF hardware & radio backends
+
+| Radio backend | Role |
 | --- | --- |
-| **Virtual radio** | Default for bit-exact correctness; no RF. A **planned** loopback test with a real DU (Level 3) will use this path |
-| **Null radio** | Level 3 path with a real DU and no RF; not a loopback |
-| **USRP N310** | Planned Level 4 conducted tests (2×2 first, then 4×4 on one unit). Bench access is controlled; not a general user requirement |
-| Multi-radio arrays / RFSoC | Roadmap for larger arrays; **targets**, not available NeoRU products |
+| **Deterministic virtual radio** | Default for bit-exact correctness; no RF hardware required. A **planned** loopback test with a real DU (Level 3) will use this path |
+| **Null radio** | Level 3 integration path with a real DU and no RF; not a loopback |
+| **USRP N310** | Planned Level 4 conducted RF tests (2×2 first, then 4×4 on one unit). Bench access is controlled; not a general user requirement |
+| **Multi-radio arrays / RFSoC** | Roadmap for larger arrays (8×8, 64×64); **targets**, not available NeoRU products |
 
 NeoRU does not require you to own a USRP to evaluate bit-exact stages once a software release and virtual-radio profile are published.
 
-## Distributed units (DUs)
+## Distributed units (O-DUs)
 
 NeoRU is an **O-RU**. It is meant to speak O-RAN Open Fronthaul to a DU that implements split 7.2x.
 

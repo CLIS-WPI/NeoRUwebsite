@@ -1,32 +1,33 @@
 ---
-title: How NeoRU is verified
-description: How NeoRU checks correctness before it claims behaviour — for users, without lab or CI internals.
+title: Test & verification methodology
+description: Specifications before code, golden vectors, sanitizers, GenMC model checking, and Levels 1–4 validation.
 ---
 
-<Lead>NeoRU separates “a component passes its gates” from “the radio unit is measured end to end.” Only the second appears as a NeoRU result on the [results](/NeoRUwebsite/docs/results/) page.</Lead>
+<Lead>NeoRU separates “a component passes its gates” from “the radio unit is measured end to end.” Only the second appears as a NeoRU result on the [performance benchmarks](/NeoRUwebsite/docs/results/) page.</Lead>
 
 ## Specifications before code
 
 Behaviour that matters on the air or on the wire is written down first (the M1 milestone and the architecture RFC). Implementations are judged against those contracts and against **golden vectors** (bit-exact where the stage is deterministic; stated tolerances where it is numerical).
 
-## Automated gates
+## Automated CI gates
 
 Every change that enters the NeoRU codebase is expected to pass a fixed gate set, including:
 
-- unit tests and golden checks;
-- memory and concurrency sanitizers;
-- a non-x86 build under emulation so accidental architecture assumptions fail early.
+- **Unit tests & golden vector checks:** Component-level correctness (for example, the BFP codec checked against O-RAN CUS-plane rules and captured DU traffic).
+- **Memory & concurrency sanitizers:** AddressSanitizer (ASan), UndefinedBehaviorSanitizer (UBSan), and ThreadSanitizer (TSan).
+- **Formal concurrency model checking:** **GenMC** verification of the lock-free control-to-data-plane configuration hand-off under two memory models, including injected defects.
+- **Cross-architecture build:** An **AArch64 build under emulation** so accidental x86_64 assumptions fail early.
 
 Those gates protect developers and users from silent breakage. They are not themselves a field trial.
 
-## Validation levels (user view)
+## Validation levels (testbed progression)
 
-| Level | What it answers |
-| --- | --- |
-| **1** | Components and goldens on ordinary compute |
-| **2** | Replay of recorded fronthaul traffic (data only) |
-| **3** | End to end with a real DU: **null radio** (no RF, no loopback), or a **planned** loopback with the virtual radio |
-| **4** | Real radio bench, under controlled conditions |
+| Level | Testbed setup | What it answers | Current status |
+| --- | --- | --- | --- |
+| **Level 1** | Ordinary compute, deterministic virtual radio | Component correctness and bit-exact golden checks | <Status s="done" /> (Foundation components) |
+| **Level 2** | Recorded fronthaul packet replay (data only) | Fronthaul framing, slot table, and codec behaviour on real captures | <Status s="done" /> (BFP codec checked against real DU traffic) |
+| **Level 3** | Real O-DU (black-box) + **null radio** (no RF, no loopback), or **planned** virtual-radio loopback | End-to-end Open Fronthaul integration with a real DU | Null radio <Status s="in_progress" />; virtual-radio loopback <Status s="planned" /> |
+| **Level 4** | Real O-DU + conducted **USRP N310** radio bench | End-to-end RF, CPU, and power benchmark under B0 baseline conditions | <Status s="planned" /> |
 
 A **planned** loopback test with a real DU (Level 3) uses the virtual radio with the DU. It is not a Level 1 component path, and it is not the null-radio path. That loopback is not yet claimed.
 

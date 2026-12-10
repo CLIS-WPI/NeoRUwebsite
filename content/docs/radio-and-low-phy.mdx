@@ -1,0 +1,88 @@
+---
+title: Radio & Low-PHY (2×2 MIMO)
+description: O-RAN Split 7.2x Low-PHY boundary, 20 MHz 2×2 MIMO carrier target, DL/UL DSP chain, and multi-channel synchronization.
+---
+
+<Lead>NeoRU implements the Low-PHY (O-RU) side of 5G NR O-RAN Split 7.2x. This page defines the exact PHY boundary, the first 2×2 MIMO carrier profile, and the downlink/uplink DSP chain.</Lead>
+
+## O-RAN Split 7.2x PHY boundary
+
+In O-RAN Split 7.2x, the 5G NR physical layer is divided cleanly between the **O-DU (High-PHY)** and the **O-RU (Low-PHY)**. Keeping this boundary explicit prevents confusion between baseband functions that belong in the DU and radio-unit functions implemented in NeoRU:
+
+| PHY function | Owner in Split 7.2x | NeoRU status |
+| --- | --- | --- |
+| FEC encoding/decoding (LDPC, Polar) & rate matching | **O-DU (High-PHY)** | Out of scope (handled by O-DU) |
+| Modulation / demodulation (BPSK, QPSK, 16/64/256-QAM) | **O-DU (High-PHY)** | Out of scope (handled by O-DU) |
+| Layer mapping & channel estimation / equalization (ZF, MMSE) | **O-DU (High-PHY)** | Out of scope (handled by O-DU) |
+| eCPRI / Open Fronthaul C/U-plane framing | **O-RU (Low-PHY)** | <Status s="done" /> (AF_XDP I/O & slot table) |
+| BFP I/Q compression & decompression | **O-RU (Low-PHY)** | <Status s="done" /> (Component verified) |
+| Resource Element (RE) mapping / demapping | **O-RU (Low-PHY)** | <Status s="in_progress" /> (Phase 3 signal chain) |
+| Inverse / Forward FFT & Cyclic Prefix (CP) handling | **O-RU (Low-PHY)** | <Status s="in_progress" /> (Phase 3 signal chain) |
+| PRACH filtering & extraction | **O-RU (Low-PHY)** | <Status s="in_progress" /> (Phase 3 signal chain) |
+| Digital beamforming / precoding (Category B) | **O-RU (Low-PHY, Cat-B)** | <Status s="planned" /> (Target for larger arrays) |
+
+<Callout title="Why modulation and FEC are not in NeoRU">
+  Under O-RAN Split 7.2x, frequency-domain I/Q samples cross the Open Fronthaul between O-DU and O-RU. Modulation, demodulation, ZF/MMSE equalization, and LDPC/Polar channel coding live in the O-DU. NeoRU focuses strictly on the deterministic Low-PHY pipeline and RF/virtual-radio interface.
+</Callout>
+
+## RF & carrier specifications
+
+The first integrated carrier profile NeoRU targets is a single 5G NR 20 MHz, 2×2 MIMO carrier at 30 kHz subcarrier spacing:
+
+| Parameter | First target profile | Status / note |
+| --- | --- | --- |
+| Target air-interface standard | 5G NR (O-RAN Split 7.2x) | Design target |
+| Channel bandwidth | **20 MHz** (51 PRBs at 30 kHz SCS) | First target carrier |
+| Subcarrier spacing (SCS) | **30 kHz** (μ = 1) | 0.5 ms slot, 14 OFDM symbols/slot |
+| Antenna configuration | **2×2 MIMO** (2 TX / 2 RX) | Category A first |
+| Fronthaul compression | **BFP, `iq_width = 9`** | Component verified against O-RAN CUS rules |
+| Carrier frequency range | Driven by RF front-end (e.g., USRP N310 for Level 4) | Exact supported bands published with Level 4 bench guide |
+| Baseband sampling rate & FFT size | Aligned to 3GPP NR 20 MHz / 30 kHz numerology | Exact software FFT library, point size, and resampling parameters pending source release |
+
+<Callout type="warn" title="Target versus measured capacity">
+  The 20 MHz, 2×2 carrier profile is NeoRU's first end-to-end **design target**, not a measured capacity claim. Wider bandwidths and multi-carrier operation are not yet claimed.
+</Callout>
+
+## 2×2 MIMO implementation
+
+NeoRU separates its MIMO roadmap by O-RAN fronthaul category:
+
+- **Category A (first target — 2×2 MIMO):** Precoding runs in the O-DU. The fronthaul carries one frequency-domain stream (eAxC) per antenna port, and NeoRU processes 2 TX and 2 RX Low-PHY chains in parallel. Spatial multiplexing and transmit diversity decisions are made by the O-DU; NeoRU preserves phase and timing coherence across the two antenna streams.
+- **Category B (planned — 4×4, 8×8, 64×64):** Digital beamforming and precoding weights are signalled over C-plane and applied inside the O-RU before the iFFT (DL) and after the FFT (UL), reducing fronthaul bandwidth for larger arrays.
+- **Scaling roadmap:** 4×4 is planned on the virtual radio and conducted single-unit USRP N310 tests; 8×8 and 64×64 are planned as data-path proofs on the virtual radio (Category A first, transitioning to Category B as the end state).
+
+## Downlink (DL) & uplink (UL) Low-PHY DSP chain
+
+The Phase 3 signal chain (<Status s="in_progress" />) implements the symmetric Low-PHY stages between the Open Fronthaul and the radio backend:
+
+```text
+Downlink (O-DU -> Air / Virtual Radio):
+  AF_XDP RX -> eCPRI C/U-plane parse -> Slot Table match -> BFP Decompress (iq_width 9)
+            -> RE Demap / Freq-domain grid -> [Cat-B Precoding (Planned)]
+            -> iFFT -> Cyclic Prefix (CP) Insert -> Radio Backend (Virtual / Null / USRP TX)
+
+Uplink (Air / Virtual Radio -> O-DU):
+  Radio Backend (Virtual / Null / USRP RX) -> CP Remove -> FFT
+            -> PRACH Extraction (separate path) / PUSCH-PUCCH RE Map
+            -> [Cat-B Beamforming (Planned)] -> BFP Compress (iq_width 9)
+            -> eCPRI U-plane Frame -> AF_XDP TX
+```
+
+### FFT / iFFT and Cyclic Prefix (CP) handling
+
+- **OFDM numerology:** At 30 kHz SCS, each 0.5 ms slot contains 14 normal-CP OFDM symbols (with the extended first symbol CP per 0.5 ms half-subframe as defined by 3GPP TS 38.211).
+- **Implementation details:** Exact FFT/iFFT backend, SIMD vectorization intrinsics, fixed-point vs floating-point scaling, and PRACH decimation/FFT parameters will be documented directly from the source code upon public release.
+
+## Multi-channel synchronization & calibration
+
+Coherent 2×2 MIMO operation requires time, frequency, and phase alignment across both TX/RX paths. NeoRU divides these responsibilities cleanly between software and the RF front-end:
+
+| Impairment / alignment | Handling layer | Current status |
+| --- | --- | --- |
+| Slot & symbol boundary alignment across eAxC streams | **NeoRU software** (`Timing core` + `Slot table`) | <Status s="done" /> (Core components) |
+| Reference clock & LO sharing (10 MHz / 1 PPS / PTP) | **Host + RF front-end** (e.g., USRP N310 shared LO / external reference) | <Status s="planned" /> (Level 4 bench) |
+| Carrier frequency offset (CFO) & sampling frequency offset (SFO) | **S-plane / clock discipline** on RU; residual UE CFO/SFO tracked by O-DU High-PHY | <Status s="planned" /> (Level 4 bench) |
+| IQ imbalance & DC offset calibration | **RF front-end calibration** (hardware/UHD calibration routines; software hooks if required) | Pending source release & Level 4 validation |
+| Bit-exact deterministic multi-channel regression | **Deterministic virtual radio** (zero RF impairment baseline) | <Status s="done" /> (Foundation component) |
+
+See [interfaces and limits](/NeoRUwebsite/docs/interfaces-and-limits/) for fronthaul plane details and [verification](/NeoRUwebsite/docs/verification/) for how Low-PHY stages are checked against golden vectors.

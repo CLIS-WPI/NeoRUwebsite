@@ -1,0 +1,50 @@
+---
+title: Configuration reference
+description: Standardized reference of NeoRU carrier, fronthaul, execution, and radio-backend configuration parameters.
+---
+
+<Lead>This page provides the structured reference for NeoRU's configuration parameters. Confirmed target-profile values are listed below; exact CLI flags, file schemas, and default numeric limits will be filled directly from the codebase when the implementation repository is released.</Lead>
+
+<Callout title="Source code pending public release">
+  The NeoRU implementation repository is **private for now**. Parameter keys, CLI flags, and default values marked **Pending source release** are intentionally left unguessed until the public configuration schema ships.
+</Callout>
+
+## Carrier & radio profile
+
+| Parameter | Confirmed value / first target | Valid range / notes | Config key / CLI flag |
+| --- | --- | --- | --- |
+| Channel bandwidth | `20 MHz` (`51 PRBs`) | Target first carrier; wider carriers are roadmap targets | *Pending source release* |
+| Subcarrier spacing (SCS) | `30 kHz` (μ = 1) | `0.5 ms` slot, `14` OFDM symbols/slot | *Pending source release* |
+| Antenna configuration (MIMO) | `2×2` | `4×4`, `8×8`, `64×64` are roadmap targets | *Pending source release* |
+| O-RAN category | `Category A` | `Category B` (O-RU precoding) is planned | *Pending source release* |
+| Compression scheme | `BFP` (Block Floating Point) | Checked against O-RAN CUS-plane rules | *Pending source release* |
+| I/Q bit width (`iq_width`) | `9` bits | Used on O-RAN CUS U-plane | *Pending source release* |
+
+## Fronthaul & timing windows
+
+| Parameter | Confirmed behavior / target | Valid range / notes | Config key / CLI flag |
+| --- | --- | --- | --- |
+| Transport backend | `AF_XDP` | Phase 2 component (`Done`) for split 7.2x packet I/O | *Pending source release* |
+| NIC interface & queue | Host Ethernet interface | Validated for NUMA/PCIe locality by `Host platform profile` | *Pending source release* |
+| eAxC port mapping | 1 eAxC per antenna port (Cat-A) | 2 DL + 2 UL streams for 2×2 MIMO | *Pending source release* |
+| Downlink receive window (`T2a`) | Enforced by slot clock | Exact numeric bounds ship with formal interface docs | *Pending source release* |
+| Uplink transmit window (`Ta3`) | Enforced by slot clock | Exact numeric bounds ship with formal interface docs | *Pending source release* |
+
+## Real-time execution & host profile
+
+| Parameter | Confirmed behavior / target | Valid range / notes | Config key / CLI flag |
+| --- | --- | --- | --- |
+| Core pinning (`Core plan`) | Isolated CPU cores | Target: ~1 CPU core for 20 MHz 2×2 (target, not yet measured) | *Pending source release* |
+| NUMA & PCIe pre-start checks | Enforced by `Host platform profile` | Verifies CPU isolation, NUMA locality, PCIe links, and timers | *Pending source release* |
+| Timing clock source | `Timing core` slot clock | Records every late wake-up | *Pending source release* |
+| Configuration hand-off | Lock-free control → data plane | Verified with GenMC under two memory models | *Pending source release* |
+
+## Radio backend & diagnostics
+
+| Parameter | Confirmed options | Role | Config key / CLI flag |
+| --- | --- | --- | --- |
+| Radio backend mode | `virtual` · `null` · `usrp` (N310) | `virtual` (bit-exact software), `null` (Level 3 DU, no RF/loopback), `usrp` (Level 4 bench) | *Pending source release* |
+| Event recording | `Event ring` | Low-overhead runtime event and timing recording | *Pending source release* |
+| Log level & telemetry output | Structured diagnostics | Exact log levels, counters, and export format ship with release | *Pending source release* |
+
+See [build, profiles & running modes](/NeoRUwebsite/docs/how-to-run/) for how these profiles are used across virtual, null, and hardware bench modes.

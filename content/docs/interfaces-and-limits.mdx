@@ -1,24 +1,34 @@
 ---
-title: Interfaces and limits
-description: Fronthaul planes NeoRU implements, the first carrier profile, and limits that are still targets.
+title: Fronthaul & transport interfaces
+description: Open Fronthaul planes, AF_XDP transport, BFP I/Q compression, T2a/Ta3 timing windows, and carrier limits.
 ---
 
-<Lead>NeoRU implements the radio-unit side of O-RAN split 7.2x. Interface details below are descriptive; formal public interface documents will link here when released.</Lead>
+<Lead>NeoRU implements the radio-unit side of O-RAN Split 7.2x over Ethernet using AF_XDP and Block Floating Point (BFP) compression. Interface details below are descriptive; formal public interface documents will link here when released.</Lead>
+
+## Fronthaul transport
+
+- **Packet I/O (<Status s="done" />):** NeoRU uses Linux **AF_XDP** for low-overhead packet input and output on the Open Fronthaul Ethernet link (Phase 2 component).
+- **Protocol framing:** Carries O-RAN Open Fronthaul eCPRI C-plane and U-plane frames between the O-DU and O-RU.
+- **No CU/DU layers:** NeoRU does **not** implement an O-CU or O-DU, and it does not replace F1 or higher protocol layers.
 
 ## Fronthaul planes
 
-| Plane | Role for NeoRU |
-| --- | --- |
-| **U-plane** | Compressed I/Q (BFP) to and from the DU |
-| **C-plane** | Section descriptions that join with U-plane data on a slot clock |
-| **S-plane** | Time and frequency alignment with the DU |
-| **M-plane** | Management and configuration (part of the architecture; not a finished user-facing product surface on this site) |
+| Plane | Role for NeoRU | Status |
+| --- | --- | --- |
+| **U-plane** | Compressed I/Q (BFP) to and from the DU | AF_XDP I/O & BFP codec <Status s="done" />; signal chain <Status s="in_progress" /> |
+| **C-plane** | Section descriptions joined with U-plane data via the slot table | Slot table <Status s="done" /> |
+| **S-plane** | Time and frequency alignment with the DU | `Timing core` <Status s="done" />; RF bench sync <Status s="planned" /> |
+| **M-plane** | Management and configuration (outside real-time hot path) | Rust control skeleton <Status s="done" />; full user surface <Status s="planned" /> |
 
-NeoRU does **not** implement a CU or DU. It does not replace F1 or the higher layers.
+For C-plane slot scheduling, M-plane configuration hand-off, timing sources, and real-time threading, see [control, timing & concurrency](/NeoRUwebsite/docs/control-and-concurrency/).
 
-## Compression
+## I/Q compression
 
-Block floating point (BFP) is the fronthaul compression NeoRU uses on the U-plane. The codec component has been checked against the O-RAN CUS-plane rules and against captured DU traffic as a **component**. That does not by itself prove an end-to-end NeoRU cell.
+Block floating point (**BFP**, `iq_width = 9`) is the fronthaul compression NeoRU uses on the U-plane. The codec component (<Status s="done" />) has been checked against the O-RAN CUS-plane rules and against captured DU traffic as a **component**. That does not by itself prove an end-to-end NeoRU cell.
+
+## Timing windows
+
+An O-RU must receive downlink C/U-plane packets inside its **T2a** capabilities and transmit uplink packets inside **Ta3**. Exact capability values are configuration and M-plane concerns; NeoRU is designed to report and enforce these windows rather than silently ignore late or early traffic. Public numeric windows will ship with the formal interface documentation.
 
 ## First carrier limits (target)
 
@@ -37,7 +47,3 @@ The architecture allows larger antenna counts and Category B (precoding in the O
 - Category B as the **end state** for large arrays on the fronthaul
 
 None of those are published NeoRU performance results on this site. Bandwidth and core-count planning figures in internal memos are calculated planning aids, not website metrics.
-
-## Timing windows
-
-An O-RU must receive downlink C/U-plane inside its T2a capabilities and transmit uplink inside Ta3. Exact capability values are configuration and M-plane concerns; users should expect them to be reported and enforced rather than silently ignored. Public numeric windows will ship with the interface documentation.

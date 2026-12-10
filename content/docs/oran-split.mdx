@@ -1,40 +1,72 @@
 ---
-title: O-RAN split 7.2x
-description: Where the radio unit sits in an open RAN, and what NeoRU is responsible for.
+title: System architecture & Split 7.2x
+description: Where NeoRU sits in an O-RAN Split 7.2x network, its two-process architecture, and end-to-end I/Q data flow.
 ---
 
 <SplitDiagram />
 
 ## Three units, two interfaces
 
-O-RAN divides a base station into three units. The **O-CU** runs the upper protocol layers. The **O-DU** runs RLC, MAC and the upper part of the physical layer, such as channel coding and modulation. The **O-RU** runs the lower part of the physical layer and the radio itself.
+O-RAN divides a 5G NR base station into three units. The **O-CU** runs the upper protocol layers (RRC, SDAP, PDCP). The **O-DU** runs RLC, MAC and the upper part of the physical layer (High-PHY), including channel coding, modulation, and equalization. The **O-RU** runs the lower part of the physical layer (Low-PHY) and the radio interface itself.
 
 The O-CU and O-DU are connected by the **F1** interface. The O-DU and O-RU are connected by the **Open Fronthaul**, an Ethernet link that carries frequency-domain I/Q samples. Split 7.2x is the point where the physical layer is cut in two.
 
+## Two-process system architecture
+
+Inside the host server, NeoRU separates non-real-time control from the deterministic real-time data plane across a single, formally verified boundary:
+
+<ArchStack />
+
+- **Control process (Rust):** Runs outside the real-time path to handle initialization, pre-start host validation (`Host platform profile`), and lifecycle management.
+- **Lock-free configuration hand-off:** The sole boundary between control and data plane, model-checked with **GenMC** under two memory models (including injected-defect tests).
+- **Real-time data plane:** Pinned to isolated CPU cores (`Core plan`, `Executor`), driven by the `Timing core` slot clock, exchanging fronthaul packets over **AF_XDP**, and recording runtime telemetry via the `Event ring`.
+
+## End-to-end I/Q data flow
+
+```text
+                Open Fronthaul (Ethernet / AF_XDP / eCPRI)
+                                   │
+             ┌─────────────────────┴─────────────────────┐
+             ▼ (Downlink C/U-Plane)                      ▲ (Uplink U-Plane)
+      ┌─────────────┐                             ┌─────────────┐
+      │ Slot Table  │◀─────── Timing Core ───────▶│ eCPRI Frame │
+      └──────┬──────┘       (0.5 ms slot clk)     └──────▲──────┘
+             ▼                                           │
+      ┌─────────────┐                             ┌─────────────┐
+      │ BFP Decomp  │                             │  BFP Comp   │
+      └──────┬──────┘                             └──────▲──────┘
+             ▼                                           │
+      ┌─────────────┐                             ┌─────────────┐
+      │ RE Demap +  │                             │ RE Map +    │
+      │ iFFT + CP   │                             │ FFT + PRACH │
+      └──────┬──────┘                             └──────▲──────┘
+             └─────────────────────┬─────────────────────┘
+                                   ▼▲
+             Radio Backend: Deterministic Virtual Radio | Null Radio | USRP N310 (Level 4)
+```
+
+For the detailed Low-PHY DSP stages and 2×2 MIMO mapping, see [Radio & Low-PHY (2×2 MIMO)](/NeoRUwebsite/docs/radio-and-low-phy/).
+
 ## What the radio unit does
 
-In split 7.2x the O-RU takes frequency-domain samples from the DU and turns them into a radio signal, and does the reverse for the uplink. Its typical work includes:
+In split 7.2x the O-RU takes frequency-domain samples from the DU and turns them into a radio signal, and does the reverse for the uplink. Its work includes:
 
-- decompressing and compressing I/Q data, often with block floating point (BFP);
-- the inverse and forward FFT, and adding or removing the cyclic prefix;
+- decompressing and compressing I/Q data using block floating point (BFP);
+- resource element (RE) mapping/demapping, inverse and forward FFT, and adding or removing the cyclic prefix (CP);
 - extracting the random-access (PRACH) signal for the DU;
-- doing all of it on a strict slot clock, so that every symbol is ready before its deadline.
+- executing all stages on a strict slot clock so every symbol meets its `T2a` / `Ta3` deadline.
 
 ## The four fronthaul planes
 
 | Plane | Carries |
 | --- | --- |
 | **C-plane** | Control messages: which resource blocks and symbols the next U-plane data covers |
-| **U-plane** | The I/Q samples themselves, usually compressed |
+| **U-plane** | The I/Q samples themselves, compressed with BFP |
 | **S-plane** | Synchronisation, so that DU and RU share time and frequency |
 | **M-plane** | Management: configuration, status and fault reporting |
 
-The C-, U- and S-planes are often grouped together as the CUS-plane. NeoRU's BFP codec has been checked against the O-RAN CUS-plane rules as a **component**; see [interfaces and limits](/NeoRUwebsite/docs/interfaces-and-limits/).
-
-## Where NeoRU fits
-
-NeoRU is the O-RU in this picture, implemented in software on a commodity server. It is built to connect to existing open CU and DU software rather than to replace it.
+The C-, U- and S-planes are often grouped together as the CUS-plane. NeoRU's BFP codec has been checked against the O-RAN CUS-plane rules as a **component**; see [fronthaul & transport interfaces](/NeoRUwebsite/docs/interfaces-and-limits/).
 
 <Callout type="warn" title="Interfaces still in progress">
-  End-to-end fronthaul with a real DU is a later validation step. Formal public interface documents are pending release. No interoperability claim is made yet. See [how NeoRU is verified](/NeoRUwebsite/docs/verification/).
+  End-to-end fronthaul with a real DU is a later validation step. Formal public interface documents are pending release. No interoperability claim is made yet. See [test & verification methodology](/NeoRUwebsite/docs/verification/).
 </Callout>

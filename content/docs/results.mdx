@@ -1,6 +1,6 @@
 ---
-title: Results
-description: Published figures with conditions. NeoRU has not been measured end to end; the table below is a reference baseline only.
+title: Performance benchmarks
+description: Published B0 reference baseline with conditions and planned NeoRU benchmark metrics. NeoRU has not yet been measured end to end.
 ---
 
 <Callout type="warn" title="Reference baseline only">
@@ -17,15 +17,25 @@ description: Published figures with conditions. NeoRU has not been measured end 
 
 CPU use is the median number of CPU cores used by ProtO-RU under NeoRU's B0 harness. Package power is measured above idle and covers the **O-RU and DU together**. It is not an isolated radio-unit power figure, and it should not be compared with NeoRU's one-core **target**.
 
-## NeoRU measurements
+## Planned NeoRU benchmark metrics
 
-No end-to-end NeoRU O-RU result is published on this site yet. When NeoRU results appear here, each will include:
+No end-to-end NeoRU O-RU result is published on this site yet. When NeoRU is measured at Level 3 and Level 4, published benchmark tables will report:
+
+| Metric category | What will be reported | Scope / note |
+| --- | --- | --- |
+| **CPU core utilization** | Median CPU cores under saturated 20 MHz 2×2 traffic | Compared under identical B0 host/core conditions (target: ~1 core) |
+| **Processing latency & jitter** | Per-slot deadline adherence (`T2a`/`Ta3`) and `Timing core` late wake-up count | Measured on isolated cores |
+| **Fronthaul & cell throughput** | Sustained DL/UL user-plane throughput under saturated test UE | Reported alongside carrier profile (20 MHz, 2×2, 30 kHz SCS) |
+| **RF & link quality (Level 4)** | Conducted RF EVM / ACLR at the O-RU output; end-to-end BER / BLER reported in conjunction with the O-DU and test UE | BER/BLER reflect the full O-DU + O-RU + UE chain, not Low-PHY alone |
+| **Package power** | Above-idle host power with explicit measurement scope | Scope (O-RU only vs O-RU + DU together) always stated |
+
+Every published NeoRU result will include:
 
 1. the test configuration (bandwidth, MIMO, SCS, traffic);
 2. the host class and core configuration (without lab hostnames or addresses);
 3. the measurement method and scope.
 
-Component-level correctness (bit-exact goldens, sanitizers) is described under [how NeoRU is verified](/NeoRUwebsite/docs/verification/). Those gates are not substitutes for an end-to-end NeoRU baseline.
+Component-level correctness (bit-exact goldens, sanitizers) is described under [test & verification methodology](/NeoRUwebsite/docs/verification/). Those gates are not substitutes for an end-to-end NeoRU baseline.
 
 ## Rules for comparison
 

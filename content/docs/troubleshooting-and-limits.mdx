@@ -1,0 +1,42 @@
+---
+title: Troubleshooting, diagnostics & limits
+description: Telemetry hooks, diagnostics, common O-RAN fronthaul fault classes, and explicit current limitations of NeoRU.
+---
+
+<Lead>NeoRU is built to make timing violations, host misconfigurations, and fronthaul faults explicitly observable rather than silently degrading air-interface quality.</Lead>
+
+## Diagnostics & telemetry
+
+Before and during a run, NeoRU's Phase 1 real-time core exposes three primary diagnostic mechanisms:
+
+- **Host platform profile (<Status s="done" />):** Runs pre-start checks for CPU isolation, NUMA locality, PCIe link status, and kernel timer configuration so host setup mistakes fail fast before packet processing begins.
+- **Timing core late wake-up tracking (<Status s="done" />):** Maintains a record of every late slot-clock wake-up so OS scheduling jitter or timer drift is immediately visible.
+- **Event ring (<Status s="done" />):** Records runtime data-plane events without introducing locks into the hot path.
+
+<Callout title="Log levels, KPI schemas & error codes">
+  Exact CLI log verbosity flags, structured error code tables, and external telemetry/KPI export formats (e.g., Prometheus/M-plane counters) will be published directly from the implementation repository upon public release.
+</Callout>
+
+## Common fronthaul & real-time fault classes
+
+When operating an O-RAN Split 7.2x O-RU, failures typically fall into the following categories:
+
+| Fault class | Likely root cause | What to check |
+| --- | --- | --- |
+| **Pre-start platform check failure** | Unisolated CPU cores, cross-NUMA NIC placement, or non-compliant timer settings | Review `Host platform profile` output; verify `isolcpus` / `nohz_full` and NUMA affinity between NIC and pinned core. |
+| **Late or early C/U-plane packets** | Packet arrival outside `T2a` receive window or DU/RU clock offset | Check S-plane / PTP synchronization, NIC timestamping, and configured `T2a` / `Ta3` timing windows. |
+| **Late slot wake-ups** | OS interrupts, SMI/power-state transitions, or core contention on the real-time thread | Inspect `Timing core` late wake-up records; verify CPU C-states, IRQ affinity, and RT scheduling priority. |
+| **AF_XDP packet drops / ring overflows** | Ring depth too small, NIC queue mismatch, or downstream DSP stage exceeding slot budget | Check AF_XDP queue statistics, NIC driver/zero-copy mode, and per-slot execution budget. |
+| **RF buffer underflow / overflow (Level 4)** | Host-to-USRP transport stalls or clock drift between host and RF front-end | Verify 10 MHz / 1 PPS reference lock and dedicated NIC link to the USRP N310. |
+
+## Known limitations
+
+To keep expectations aligned with what is verified today, treat the following as explicit current constraints:
+
+- **No public release yet:** The implementation repository (`CLIS-WPI/NeoRU`) is private for now; no downloadable binary, install package, or public operator runbook is published yet.
+- **No end-to-end NeoRU benchmark yet:** NeoRU has not yet been measured end to end on a real radio bench. All published figures on the [performance benchmarks](/NeoRUwebsite/docs/results/) page are NeoRU's B0 measurement of ProtO-RU.
+- **Single-carrier 20 MHz 2×2 Cat-A first:** Wider bandwidths, multi-carrier aggregation, 4×4 / 8×8 / 64×64 MIMO, and Category B precoding are **roadmap targets**, not shipped capabilities.
+- **Signal chain & real-time virtual radio in progress:** Phase 3 (signal chain) and the Phase 2 real-time virtual radio are under active development; Level 3 null-radio acceptance is in progress, and Level 3 virtual-radio DU loopback is planned.
+- **RF hardware restricted to controlled Level 4 bench:** Physical radio operation (USRP N310) is a planned Level 4 conducted-test activity, not a plug-and-play desktop workflow.
+- **Accelerators & extensions are planned:** GPU acceleration, FPGA acceleration, ISAC, and dedicated hardware boards are unscheduled future directions.
+- **No certification claim:** NeoRU makes no O-RAN Alliance certification claim and no blanket interoperability claim with untested O-DUs.

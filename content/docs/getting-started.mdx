@@ -1,21 +1,27 @@
 ---
-title: Getting started
-description: What NeoRU is, what exists today, and how these docs are organised for users.
+title: Overview & scope
+description: High-level summary of NeoRU, target 5G NR / O-RAN Split 7.2x standards, protocol stack boundary, and status labels.
 ---
 
-<Lead>NeoRU is an open, software-defined O-RU: the radio-unit end of an O-RAN split 7.2x fronthaul, developed in the CLIS Lab at Worcester Polytechnic Institute.</Lead>
+<Lead>NeoRU is an open, software-defined O-RU: the radio-unit end of a 5G NR O-RAN Split 7.2x fronthaul, developed in the CLIS Lab at Worcester Polytechnic Institute.</Lead>
 
 ## Why NeoRU exists
 
 Open software for the central and distributed units is mature. Researchers can read, change and measure a CU and a DU. Most radio units are still closed boxes: timing, raw I/Q and internal stages stay out of view.
 
-NeoRU opens that box in software: stages you can inspect, a [virtual radio](/NeoRUwebsite/docs/how-to-run/) for tests without RF hardware, and claims that stay tied to stated conditions. The [O-RAN split 7.2x](/NeoRUwebsite/docs/oran-split/) page places it in the network.
+NeoRU opens that box in software: inspectable Low-PHY stages, a [deterministic virtual radio](/NeoRUwebsite/docs/how-to-run/) for bit-exact tests without RF hardware, and performance claims that stay strictly tied to stated measurement conditions.
+
+## Scope & protocol stack boundary
+
+- **Target air-interface standard:** 5G NR (first target carrier: 20 MHz, 2×2 MIMO, 30 kHz SCS).
+- **Exact stack boundary:** **O-RAN Split 7.2x** (Low-PHY + RF/virtual-radio interface). NeoRU implements the O-RU side only; High-PHY (LDPC/Polar FEC, modulation/demodulation, ZF/MMSE equalization), MAC, RLC, and CU layers remain in the O-DU and O-CU. See [system architecture & Split 7.2x](/NeoRUwebsite/docs/oran-split/) and [Radio & Low-PHY (2×2 MIMO)](/NeoRUwebsite/docs/radio-and-low-phy/).
+- **Primary compute target:** Commodity x86_64 server CPU without requiring a GPU or FPGA for the first measured carrier path.
 
 ## What exists today
 
 These docs describe **users of NeoRU**, not the project's internal engineering process.
 
-- **Foundation** components are complete on their own (for example the BFP codec and the deterministic virtual radio). See the [roadmap](/NeoRUwebsite/docs/roadmap/).
+- **Foundation** components are complete on their own (for example the BFP codec and the deterministic virtual radio). See the [feature matrix & status](/NeoRUwebsite/docs/roadmap/).
 - **Phase 1** (the real-time core) is **complete**.
 - **Phase 2** has built AF_XDP fronthaul and the slot table; the **real-time virtual radio** is still in progress. First Level-3 null-radio runs are done; acceptance is in progress.
 - **Phase 3** (the signal chain) is **in progress**.
@@ -24,7 +30,7 @@ These docs describe **users of NeoRU**, not the project's internal engineering p
 <MilestoneList group="Foundation" />
 
 <Callout title="No public runbook yet">
-  A downloadable release, install packages and a full operator guide are not published. When they are, [how to run](/NeoRUwebsite/docs/how-to-run/) will hold the user-facing steps. The implementation repository is **private for now**; access and release timing follow the project's publication plan.
+  A downloadable release, install packages and a full operator guide are not published. When they are, [build, profiles & running modes](/NeoRUwebsite/docs/how-to-run/) will hold the user-facing steps. The implementation repository is **private for now**; access and release timing follow the project's publication plan.
 </Callout>
 
 ## Reading status labels
@@ -37,7 +43,11 @@ These docs describe **users of NeoRU**, not the project's internal engineering p
 
 ## How these docs are organised
 
-**Introduction** — what NeoRU is and where it sits. **Using NeoRU** — profiles, hardware, DUs, interfaces and limits. **Results and checks** — published figures and how NeoRU is verified. **Project** — roadmap, FAQ and glossary.
+1. **Introduction & Architecture** — overview, scope, Split 7.2x system architecture, and feature matrix.
+2. **Radio & Low-PHY (2×2 MIMO)** — Split 7.2x PHY boundary, carrier specifications, 2×2 MIMO, DL/UL DSP chain, and multi-channel calibration.
+3. **Interfaces, Control & Concurrency** — Open Fronthaul transport (AF_XDP/BFP), C/M-plane handling, timing core, and concurrency model.
+4. **Deployment & Usage Guide** — hardware/OS/DU prerequisites, build & running modes, and configuration reference.
+5. **Verification, Performance & Limits** — test methodology, benchmark baseline, diagnostics, known limitations, glossary, and FAQ.
 
 Internal design memos, host setup and internal engineering tooling are intentionally absent here.
 

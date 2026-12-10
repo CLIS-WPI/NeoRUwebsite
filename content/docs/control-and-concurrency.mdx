@@ -1,0 +1,46 @@
+---
+title: Control, timing & concurrency
+description: C-plane slot table handling, M-plane Rust control process, GenMC-verified lock-free hand-off, timing core, and real-time concurrency architecture.
+---
+
+<Lead>NeoRU separates non-real-time management from the deterministic real-time data plane across a single, formally checked lock-free boundary.</Lead>
+
+<ArchStack />
+
+## Control Plane (C-Plane) handling
+
+O-RAN Open Fronthaul C-plane messages arrive ahead of U-plane I/Q payloads and specify the resource blocks, symbols, and section types for upcoming slots.
+
+- **Slot table (<Status s="done" />):** NeoRU organizes incoming C-plane section descriptions and U-plane payloads in a slot-oriented scheduling table, joining control metadata with frequency-domain I/Q data on the slot clock.
+- **Slot & frame timing triggers (<Status s="done" />):** The `Timing core` drives deterministic 0.5 ms slot boundaries (at 30 kHz SCS) and enforces T2a/Ta3 receive and transmit deadlines.
+- **TDD/FDD switching, dynamic gain (AGC/MGC) & frequency tuning:** TDD slot direction follows the DU's C-plane scheduling; RF front-end gain and frequency tuning interfaces are part of the Level 4 hardware integration (<Status s="planned" />). Exact C-plane section types supported and RF control hooks will be listed from source upon public release.
+
+## Management Plane (M-Plane) & configuration
+
+NeoRU isolates configuration and lifecycle management outside the real-time hot path:
+
+- **Rust control process (<Status s="done" /> skeleton):** Handles initialization, profile loading, pre-start platform checks, and lifecycle management outside the real-time threads.
+- **Verified configuration hand-off (<Status s="done" />):** Configuration updates cross from the control process to the real-time data plane through a single lock-free hand-off boundary. This hand-off has been model-checked with **GenMC** under two memory models, including tests with injected defects.
+- **M-plane & configuration surface:** M-plane management (configuration, status, and fault reporting) is part of the architecture; exact configuration file formats (e.g., YAML/TOML/JSON), CLI arguments, and whether NETCONF/YANG or REST endpoints are exposed will be published with the public release. See [configuration reference](/NeoRUwebsite/docs/configuration-reference/).
+
+## Timing & synchronization sources
+
+Strict time and frequency alignment between O-DU and O-RU is required for Split 7.2x:
+
+| Mode / environment | Synchronization source | Status |
+| --- | --- | --- |
+| **Virtual radio (Level 1 / Level 3)** | Deterministic software slot clock (`Timing core`) | <Status s="done" /> (Timing core); real-time virtual radio <Status s="in_progress" /> |
+| **Null radio with real DU (Level 3)** | Host clock synchronized with the DU over the test link | <Status s="in_progress" /> (First runs done; acceptance in progress) |
+| **Physical RF bench (Level 4)** | S-plane alignment (PTP IEEE 1588 / SyncE and/or external 10 MHz + 1 PPS reference for USRP N310) | <Status s="planned" /> |
+
+The `Timing core` records every late wake-up so timing jitter and deadline misses are observable rather than silently absorbed.
+
+## Threading & concurrency model
+
+NeoRU's Phase 1 real-time core (<Status s="done" />) is designed to avoid locks, dynamic allocation, and OS jitter on the packet and DSP hot path:
+
+- **Core plan & executor (<Status s="done" />):** Explicit core planning and a dedicated real-time executor pin data-plane work to isolated CPU cores.
+- **Host platform profile (<Status s="done" />):** Pre-start checks validate CPU isolation, NUMA locality, PCIe links, and timer configuration before the real-time data plane starts.
+- **Lock-free hand-off & event ring (<Status s="done" />):** Control-to-data-plane configuration uses the GenMC-verified lock-free hand-off; runtime telemetry and timing events are recorded through the lock-free `Event ring`.
+- **Packet I/O (<Status s="done" />):** Fronthaul packet input and output use Linux **AF_XDP** rather than conventional kernel socket copies.
+- **Architecture portability:** x86_64 servers are the primary target, and CI includes an **AArch64 build under emulation** so accidental architecture assumptions fail early. Exact thread counts, ring-buffer capacities, and SIMD/AVX intrinsic implementations will be documented alongside the public source release.

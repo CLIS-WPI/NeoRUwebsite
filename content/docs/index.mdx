@@ -1,33 +1,50 @@
 ---
 title: NeoRU Documentation
-description: User documentation for NeoRU, an open software radio unit for O-RAN split 7.2x — what it is today, how it is meant to be run, and what has been measured.
+description: Technical documentation for NeoRU, an open software O-RU for 5G NR O-RAN Split 7.2x — architecture, 2×2 MIMO Low-PHY, interfaces, deployment, and verification.
 ---
 
 <StatusSummary />
 
-## Start here
+## 1. Introduction & Architecture
 
 <Cards className="nr-cards-3">
-  <Card title="Getting started" href="/NeoRUwebsite/docs/getting-started/" description="What NeoRU is, what exists today, and how to read status labels." />
-  <Card title="O-RAN split 7.2x" href="/NeoRUwebsite/docs/oran-split/" description="Where the radio unit sits, and what NeoRU is responsible for." />
-  <Card title="How to run" href="/NeoRUwebsite/docs/how-to-run/" description="Profiles, the virtual radio, and what is not a release yet." />
+  <Card title="Overview & scope" href="/NeoRUwebsite/docs/getting-started/" description="What NeoRU is, target 5G NR / O-RAN Split 7.2x scope, and how to read status labels." />
+  <Card title="System architecture & Split 7.2x" href="/NeoRUwebsite/docs/oran-split/" description="Protocol stack boundary, DL/UL data flow, and the two-process control/data-plane split." />
+  <Card title="Feature matrix & status" href="/NeoRUwebsite/docs/roadmap/" description="Breakdown of Done, In progress, and Planned capabilities driven by the project roadmap." />
 </Cards>
 
-## Using NeoRU
+## 2. Radio & Low-PHY (2×2 MIMO)
 
 <Cards>
-  <Card title="Hardware and DUs" href="/NeoRUwebsite/docs/hardware-and-dus/" description="Servers, radios and distributed units — supported targets versus what is tested." />
-  <Card title="Interfaces and limits" href="/NeoRUwebsite/docs/interfaces-and-limits/" description="Fronthaul planes, the first carrier profile, and labelled targets beyond it." />
-  <Card title="Results" href="/NeoRUwebsite/docs/results/" description="Published figures with conditions; NeoRU end-to-end results are not claimed yet." />
-  <Card title="How NeoRU is verified" href="/NeoRUwebsite/docs/verification/" description="Goldens, automated gates and validation levels — without lab internals." />
+  <Card title="Radio & Low-PHY (2×2 MIMO)" href="/NeoRUwebsite/docs/radio-and-low-phy/" description="O-RAN Split 7.2x Low-PHY boundary, 20 MHz 2×2 MIMO target profile, DL/UL DSP chain, and multi-channel calibration." />
 </Cards>
 
-## Project
+## 3. Interfaces, Control & Concurrency
 
 <Cards>
-  <Card title="Roadmap" href="/NeoRUwebsite/docs/roadmap/" description="Milestones and status from the same data as the website." />
-  <Card title="FAQ" href="/NeoRUwebsite/docs/faq/" description="Availability, hardware, performance and scope." />
-  <Card title="Glossary" href="/NeoRUwebsite/docs/glossary/" description="Terms used in these docs." />
+  <Card title="Fronthaul & transport interfaces" href="/NeoRUwebsite/docs/interfaces-and-limits/" description="Open Fronthaul CUS/M planes, AF_XDP transport, BFP compression, and T2a/Ta3 timing windows." />
+  <Card title="Control, timing & concurrency" href="/NeoRUwebsite/docs/control-and-concurrency/" description="C-plane slot table, Rust control process, GenMC-verified hand-off, timing core, and execution model." />
+</Cards>
+
+## 4. Deployment & Usage Guide
+
+<Cards className="nr-cards-3">
+  <Card title="Hardware, OS & DU prerequisites" href="/NeoRUwebsite/docs/hardware-and-dus/" description="Host server targets, OS/kernel checks, RF front-ends, and O-DU interoperability policy." />
+  <Card title="Build, profiles & running modes" href="/NeoRUwebsite/docs/how-to-run/" description="Build status, first carrier profile, virtual/null radio modes, and Level 4 hardware bench." />
+  <Card title="Configuration reference" href="/NeoRUwebsite/docs/configuration-reference/" description="Standardized reference of carrier, fronthaul, execution, and radio backend parameters." />
+</Cards>
+
+## 5. Verification, Performance & Limits
+
+<Cards className="nr-cards-3">
+  <Card title="Test & verification methodology" href="/NeoRUwebsite/docs/verification/" description="Golden vectors, sanitizers, GenMC model checking, and Levels 1–4 validation." />
+  <Card title="Performance benchmarks" href="/NeoRUwebsite/docs/results/" description="Published B0 reference baseline with conditions; NeoRU end-to-end results are not claimed yet." />
+  <Card title="Troubleshooting & limits" href="/NeoRUwebsite/docs/troubleshooting-and-limits/" description="Diagnostics, telemetry hooks, fronthaul fault classes, and known constraints." />
+</Cards>
+
+<Cards>
+  <Card title="Glossary" href="/NeoRUwebsite/docs/glossary/" description="Definitions of O-RAN, 5G NR, and NeoRU terms used across these docs." />
+  <Card title="FAQ" href="/NeoRUwebsite/docs/faq/" description="Short answers on availability, hardware, performance, and scope." />
 </Cards>
 
 ## The goal

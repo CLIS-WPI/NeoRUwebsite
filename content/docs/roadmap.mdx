@@ -1,9 +1,27 @@
 ---
-title: Roadmap
-description: Every NeoRU milestone and its current status. This is a status snapshot, not a delivery schedule.
+title: Feature matrix & status
+description: Clear breakdown of implemented (Done), experimental (In progress), and Planned NeoRU capabilities alongside the live milestone list.
 ---
 
 <StatusSummary />
+
+## Feature matrix
+
+The table below summarizes NeoRU's capability status across the stack. “Done” indicates a completed component or milestone, not an end-to-end radio-bench measurement.
+
+| Domain | Capability | Status | Scope / notes |
+| --- | --- | --- | --- |
+| **Architecture & Specs** | Architecture RFC & M1 interface specifications | <Status s="done" /> | Public interface documents pending release |
+| **Fronthaul I/O** | AF_XDP split 7.2x packet I/O & slot table | <Status s="done" /> | Phase 2 components |
+| **Compression** | BFP compression codec (`iq_width = 9`) | <Status s="done" /> | Checked against O-RAN CUS rules & real DU traffic |
+| **Real-Time Core** | Timing core, executor, core plan, event ring, host platform profile | <Status s="done" /> | Phase 1 complete |
+| **Control Boundary** | Rust control-process skeleton & GenMC-verified lock-free hand-off | <Status s="done" /> | Checked under two memory models |
+| **Low-PHY DSP** | Downlink & uplink signal chain (RE map, iFFT/FFT, CP, PRACH) | <Status s="in_progress" /> | Phase 3 active development |
+| **Virtual Radio** | Deterministic virtual radio (component) / real-time virtual radio | <Status s="in_progress" /> | Foundation component done; real-time integration in progress |
+| **DU Integration** | Level 3 null-radio runs with a real DU | <Status s="in_progress" /> | First runs done; acceptance in progress |
+| **DU Loopback** | Level 3 virtual-radio loopback with a real DU | <Status s="planned" /> | Planned validation path |
+| **RF Bench (2×2)** | Level 4 conducted USRP N310 benchmark (20 MHz, 2×2, Cat-A) | <Status s="planned" /> | Same conditions as B0 reference baseline |
+| **Scaling & Extensions** | 4×4 / 8×8 / 64×64 MIMO, Category B precoding, GPU/FPGA, ISAC | <Status s="planned" /> | Unscheduled future roadmap targets |
 
 ## Foundation
 
